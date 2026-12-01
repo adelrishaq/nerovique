@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton.woff2") format("woff2"); }
+      @font-face { font-family: "Caveat"; src: url("assets/fonts/caveat.woff2") format("woff2"); }
+      :root {
+        --paper: #f1ebdf;
+        --ink: #0b1712;
+        --green: #123a2c;
+        --green2: #1d5a43;
+        --copper: #c9733d;
+        --copper-lt: #f1c89a;
+        --red: #d9432f;
+        --redDeep: #3a0d12;
+        --amber: #ffc94a;
+        --mint: #8fe3b8;
+        --font-display: "Anton", "Oswald", sans-serif;
+        --font-ui: "Inter", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+        --font-hand: "Caveat", cursive;
+        --font-serif: "EB Garamond", serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font-ui); }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .cam { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      .row { position: absolute; left: 0; right: 0; display: flex; justify-content: center; align-items: center; }
+      .disp { font-family: var(--font-display); line-height: 0.92; text-transform: uppercase; letter-spacing: 0.005em; }
+      .mono { font-family: var(--font-mono); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+      .w { display: inline-block; }
+      .ttl { position: absolute; left: 192px; right: 192px; top: 360px; text-align: center; }
+      .ttl .w { margin: 0 0.12em; }
+      .label { position: absolute; left: 192px; right: 192px; text-align: center; font-size: 24px; }
+
+      /* grain + vignette over everything */
+      #grain { position: absolute; inset: 0; z-index: 90; pointer-events: none; opacity: 0.09; mix-blend-mode: overlay;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+      #vig { position: absolute; inset: 0; z-index: 89; pointer-events: none;
+        background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.42) 100%); }
+
+      /* S1 hook */
+      .s-paper { background: var(--paper); }
+      .hook-title { position: absolute; left: 120px; right: 120px; top: 300px; text-align: center; color: var(--green); font-size: 200px; }
+      .strike { position: absolute; left: 238px; top: 384px; width: 604px; height: 26px; background: var(--red); border-radius: 13px; transform-origin: 0 50%; }
+      .stamp { position: absolute; left: 160px; top: 760px; width: 760px; height: 230px; display: flex; align-items: center; justify-content: center;
+        border: 14px solid var(--red); border-radius: 26px; color: var(--red); font-size: 150px; background: rgba(241,235,223,0.55); }
+      .box { position: absolute; left: 330px; top: 1020px; width: 420px; height: 330px; }
+      .belt { position: absolute; left: -40px; right: -40px; top: 1352px; height: 30px; background: repeating-linear-gradient(90deg, #123a2c 0 60px, #1d5a43 60px 120px); }
+
+      /* S2 receipt */
+      .s-green { background: radial-gradient(ellipse at 50% 40%, #174633 0%, #0b1f17 75%); }
+      .receipt { position: absolute; left: 250px; top: 690px; width: 530px; height: 540px; background: #f7f2e8; border-radius: 6px;
+        box-shadow: 0 40px 80px rgba(0,0,0,0.45); padding: 46px 50px; color: #1d1d1d; font-family: var(--font-mono); }
+      .receipt .rl { display: flex; justify-content: space-between; font-size: 30px; font-weight: 700; margin-bottom: 26px; letter-spacing: 0.02em; }
+      .receipt .hd { font-size: 24px; color: #666; letter-spacing: 0.16em; margin-bottom: 34px; }
+      .receipt .dv { height: 4px; background: repeating-linear-gradient(90deg, #333 0 14px, transparent 14px 24px); margin: 10px 0 30px; }
+      .slot { position: absolute; left: 220px; top: 662px; width: 590px; height: 30px; background: #06120d; border-radius: 15px; }
+      .hand { font-family: var(--font-hand); color: var(--copper); }
+
+      /* S3 chapter */
+      .s-ink { background: var(--ink); }
+      .roll { position: absolute; left: 0; right: 0; top: 440px; height: 440px; overflow: hidden; }
+      .roll .num { position: absolute; left: 0; right: 0; text-align: center; color: var(--copper); font-size: 440px; line-height: 440px; }
+
+      /* S4 math */
+      .grid { position: absolute; inset: 0; opacity: 0.08;
+        background-image: linear-gradient(#fff 2px, transparent 2px), linear-gradient(90deg, #fff 2px, transparent 2px); background-size: 90px 90px; }
+      .card { position: absolute; width: 560px; height: 470px; left: 260px; top: 640px; border-radius: 28px; background: #f7f2e8;
+        box-shadow: 0 40px 90px rgba(0,0,0,0.5); padding: 40px 46px; color: #161616; }
+      .card .ct { font-family: var(--font-mono); font-weight: 700; font-size: 30px; letter-spacing: 0.18em; color: #777; margin-bottom: 30px; }
+      .card .rl { display: flex; justify-content: space-between; font-family: var(--font-ui); font-weight: 700; font-size: 46px; margin-bottom: 22px; }
+      .card .tot { display: flex; justify-content: space-between; align-items: baseline; border-top: 4px solid #161616; padding-top: 22px; margin-top: 12px; }
+      .card .tot span:first-child { font-family: var(--font-mono); font-weight: 700; font-size: 32px; letter-spacing: 0.14em; }
+      .card .tot span:last-child { font-family: var(--font-display); font-size: 110px; line-height: 1; }
+      .pill { display: inline-block; background: var(--copper); color: #fff; border-radius: 40px; padding: 4px 22px; font-size: 32px; }
+      .flood { position: absolute; inset: 0; }
+      .big { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font-display); line-height: 1; }
+      .track { position: absolute; left: 190px; width: 700px; height: 34px; top: 1040px; border-radius: 17px; background: rgba(255,255,255,0.12); overflow: hidden; }
+      .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 17px; transform-origin: 0 50%; }
+
+      /* S6 chart */
+      .chart { position: absolute; left: 150px; top: 640px; width: 780px; height: 520px; }
+
+      /* S7 phone */
+      .phone { position: absolute; left: 300px; top: 600px; width: 480px; height: 640px; border-radius: 48px; background: #101814; padding: 18px; box-shadow: 0 40px 90px rgba(0,0,0,0.35); }
+      .screen { position: absolute; inset: 18px; border-radius: 34px; background: #fbf8f2; overflow: hidden; padding: 26px; color: #161616; }
+      .pimg { height: 190px; border-radius: 18px; background: linear-gradient(135deg, #cdbfa6, #b79f7a); margin-bottom: 18px; }
+      .ptitle { font-family: var(--font-display); font-size: 40px; margin-bottom: 6px; }
+      .pprice { font-family: var(--font-ui); font-weight: 900; font-size: 34px; margin-bottom: 14px; }
+      .ptotal { background: #fff1d6; border-radius: 14px; padding: 12px 16px; font-family: var(--font-mono); font-weight: 700; font-size: 20px; color: #7a4b00; line-height: 1.45; margin-bottom: 16px; }
+      .pbtn { background: var(--green); color: #fff; border-radius: 16px; height: 66px; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 34px; letter-spacing: 0.04em; }
+
+      /* S8 compare */
+      .mini { position: absolute; top: 640px; width: 300px; height: 480px; border-radius: 24px; padding: 26px; }
+
+      /* S9 end */
+      .s-end { background: radial-gradient(ellipse at 50% 45%, #1d5a43 0%, #0a2119 60%, #071510 100%); }
+      .cover { position: absolute; left: 365px; top: 610px; width: 350px; height: 469px; border-radius: 4px;
+        box-shadow: 0 34px 70px rgba(0,0,0,0.65), 0 8px 20px rgba(0,0,0,0.5); }
+      .cta { position: absolute; left: 300px; top: 1100px; width: 480px; height: 92px; border-radius: 46px; background: var(--copper);
+        display: flex; align-items: center; justify-content: center; color: #fff; font-size: 58px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="47.067" data-width="1080" data-height="1920">
+
+      <!-- ================= S1 HOOK (0 - 2.4) ================= -->
+      <div id="s1" class="scene clip s-paper" data-start="0" data-duration="2.4" data-track-index="1" data-track-kind="graphics" style="z-index:1">
+        <div id="s1cam" class="cam">
+          <div class="belt" id="belt"></div>
+          <svg class="box" id="box" viewBox="0 0 420 330">
+            <polygon points="20,90 210,30 400,90 210,150" fill="#d9a56b" />
+            <polygon points="20,90 210,150 210,320 20,260" fill="#c48a4f" />
+            <polygon points="400,90 210,150 210,320 400,260" fill="#a8723f" />
+            <polygon points="115,60 305,120 305,150 115,90" fill="#e9d3a8" opacity="0.9" />
+            <rect x="240" y="190" width="130" height="70" fill="#f1ebdf" transform="skewY(-17) translate(0,70)" />
+          </svg>
+          <div class="hook-title disp"><span id="h1a" class="w">Free</span><br /><span id="h1b" class="w">Shipping</span></div>
+          <div id="strike" class="strike"></div>
+          <div id="stamp" class="stamp disp">Isn't free.</div>
+        </div>
+      </div>
+
+      <!-- ================= S2 SOMEONE PAYS / DO THE MATH (2.4 - 6.033) ================= -->
+      <div id="s2" class="scene clip s-green" data-start="2.4" data-duration="3.633" data-track-index="1" data-track-kind="graphics" style="z-index:2">
+        <div id="s2cam" class="cam">
+          <div id="t2a" class="ttl disp" style="color:var(--paper);font-size:150px"><span class="w">Someone</span> <span class="w">pays.</span></div>
+          <div id="t2b" class="ttl disp" style="color:var(--copper);font-size:150px"><span class="w">Do</span> <span class="w">the</span> <span class="w">math.</span></div>
+          <div class="slot"></div>
+          <div id="receipt" class="receipt">
+            <div class="hd">ORDER #1042 · CHECKOUT</div>
+            <div class="rl"><span>ITEMS</span><span>$52.00</span></div>
+            <div class="rl"><span>SHIPPING</span><span id="rship">FREE</span></div>
+            <div class="dv"></div>
+            <div class="rl" id="rcar" style="color:#b23a26"><span>CARRIER BILL</span><span>$5.00</span></div>
+            <div class="rl" style="color:#777;font-size:26px"><span>PAID BY</span><span>YOU</span></div>
+            <svg id="rcircle" class="abs" style="left:220px;top:246px" width="300" height="120" viewBox="0 0 300 120">
+              <path id="rcpath" d="M150 12 C 255 8, 292 40, 286 64 C 278 100, 170 112, 90 104 C 30 98, 8 70, 18 46 C 30 18, 100 8, 168 14" fill="none" stroke="#c9733d" stroke-width="7" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div id="iris" class="abs" style="left:440px;top:800px;width:200px;height:200px;border-radius:50%;background:var(--copper)"></div>
+        </div>
+      </div>
+
+      <!-- ================= S3 FIX 06 (6.033 - 9.733) ================= -->
+      <div id="s3" class="scene clip s-ink" data-start="6.033" data-duration="3.7" data-track-index="1" data-track-kind="graphics" style="z-index:3">
+        <div id="s3flood" class="flood" style="background:var(--copper)"></div>
+        <div id="s3cam" class="cam">
+          <div id="fixlab" class="label mono" style="top:370px;color:var(--copper-lt);font-size:40px;letter-spacing:0.5em">Fix</div>
+          <div class="roll">
+            <div id="n01" class="num disp">01</div><div id="n02" class="num disp">02</div><div id="n03" class="num disp">03</div>
+            <div id="n04" class="num disp">04</div><div id="n05" class="num disp">05</div><div id="n06" class="num disp">06</div>
+          </div>
+          <div id="q3" class="abs" style="left:200px;right:200px;top:900px;text-align:center;font-family:var(--font-serif);font-style:italic;font-size:58px;line-height:1.1;color:var(--paper)">
+            <span class="w">What</span> <span class="w">will</span> <span class="w">this</span> <span class="w">basket</span> <span class="w">actually</span> <span class="w">cost?</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= S4 THE MATH (9.733 - 25.533) ================= -->
+      <div id="s4" class="scene clip s-ink" data-start="9.733" data-duration="15.8" data-track-index="1" data-track-kind="graphics" style="z-index:4">
+        <div id="fRed" class="flood" style="background:radial-gradient(ellipse at 50% 45%, #5a1219 0%, #1a0508 80%)"></div>
+        <div id="fAmb" class="flood" style="background:radial-gradient(ellipse at 50% 45%, #4a3408 0%, #140e03 80%)"></div>
+        <div class="grid"></div>
+        <div id="s4cam" class="cam">
+          <div id="exl" class="label mono" style="top:300px;color:var(--copper-lt);font-size:22px">Fictional example from the book · Ch. 06</div>
+          <div id="t4a" class="ttl disp" style="top:370px;color:var(--paper);font-size:140px"><span class="w">Basket</span> <span class="w">A.</span></div>
+          <div id="t4b" class="ttl disp" style="top:370px;color:var(--mint);font-size:140px"><span class="w">Basket</span> <span class="w">B.</span></div>
+          <div id="t4c" class="ttl disp" style="top:370px;color:var(--mint);font-size:140px"><span class="w">$1</span> <span class="w">less.</span></div>
+          <div id="t4d" class="ttl disp" style="top:370px;color:#ff8a76;font-size:112px;white-space:nowrap;left:120px;right:120px"><span class="w">You</span> <span class="w">keep</span> <span class="w">less.</span></div>
+          <div id="t4e" class="ttl disp" style="top:370px;color:var(--amber);font-size:120px;white-space:nowrap;left:120px;right:120px"><span class="w">+15</span> <span class="w">orders.</span></div>
+
+          <div id="cardA" class="card">
+            <div class="ct">BASKET A</div>
+            <div class="rl"><span>Items</span><span>$48</span></div>
+            <div class="rl"><span>Shipping</span><span>$5</span></div>
+            <div class="tot"><span>TOTAL</span><span id="totA">$0</span></div>
+          </div>
+          <div id="cardB" class="card">
+            <div class="ct">BASKET B</div>
+            <div class="rl"><span>Items</span><span>$52</span></div>
+            <div class="rl"><span>Shipping</span><span class="pill">FREE</span></div>
+            <div class="tot"><span>TOTAL</span><span id="totB">$0</span></div>
+          </div>
+          <div id="delta" class="abs disp" style="left:650px;top:610px;width:230px;height:120px;border-radius:60px;background:var(--mint);color:#0b1712;display:flex;align-items:center;justify-content:center;font-size:84px">−$1</div>
+          <div id="delta2" class="abs mono" style="left:650px;top:745px;width:230px;text-align:center;color:var(--mint);font-size:28px">for the buyer</div>
+
+          <div id="kept" class="big" style="top:600px;color:#fff;font-size:330px">$24</div>
+          <div id="keptLab" class="label mono" style="top:1010px;color:#ffb3a6;font-size:30px">Kept per order · was $24</div>
+          <svg id="dline" class="abs" style="left:190px;top:1080px" width="700" height="150" viewBox="0 0 700 150">
+            <path id="dpath" d="M0 20 L 180 34 L 330 30 L 470 80 L 700 128" fill="none" stroke="#ff6a55" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+
+          <div id="ord" class="big" style="top:600px;color:var(--amber);font-size:330px">100</div>
+          <div id="ordLab" class="label mono" style="top:990px;color:#ffe1a0;font-size:30px">To match 100 orders</div>
+          <div id="track" class="track">
+            <div id="fill1" class="fill" style="width:608px;background:rgba(255,255,255,0.55)"></div>
+            <div id="fill2" class="fill" style="left:608px;width:92px;background:var(--amber)"></div>
+          </div>
+          <div id="zoomDot" class="abs" style="left:490px;top:1000px;width:100px;height:100px;border-radius:50%;background:var(--red)"></div>
+        </div>
+      </div>
+
+      <!-- ================= S5 BREAK EVEN (25.533 - 27.033) ================= -->
+      <div id="s5" class="scene clip" data-start="25.533" data-duration="1.5" data-track-index="1" data-track-kind="graphics" style="z-index:5;background:var(--red)">
+        <div id="s5cam" class="cam">
+          <div id="jt" class="label mono" style="top:560px;color:#ffe0d8;font-size:44px;letter-spacing:0.4em">Just to</div>
+          <div class="ttl disp" style="top:650px;color:var(--paper);font-size:210px;line-height:0.9"><span id="be1" class="w">Break</span><br /><span id="be2" class="w">even.</span></div>
+        </div>
+      </div>
+
+      <!-- ================= S6 STUDY (27.033 - 32.7) ================= -->
+      <div id="s6" class="scene clip" data-start="27.033" data-duration="5.667" data-track-index="1" data-track-kind="graphics" style="z-index:6;background:radial-gradient(ellipse at 50% 40%, #12263f 0%, #060d1c 80%)">
+        <div id="s6cam" class="cam">
+          <div id="t6a" class="ttl disp" style="color:var(--mint);font-size:140px"><span class="w">More</span> <span class="w">sales…</span></div>
+          <div id="t6b" class="ttl disp" style="color:#ff8a76;font-size:130px"><span class="w">Not</span> <span class="w">profitable.</span></div>
+          <svg class="chart" viewBox="0 0 780 520">
+            <line x1="40" y1="20" x2="40" y2="480" stroke="rgba(255,255,255,0.35)" stroke-width="4" />
+            <line x1="40" y1="480" x2="760" y2="480" stroke="rgba(255,255,255,0.35)" stroke-width="4" />
+            <path id="pSales" d="M40 400 C 200 380, 300 300, 420 240 S 640 90, 740 60" fill="none" stroke="#8fe3b8" stroke-width="12" stroke-linecap="round" />
+            <path id="pProfit" d="M40 300 C 180 290, 300 300, 420 340 S 640 430, 740 450" fill="none" stroke="#ff6a55" stroke-width="12" stroke-linecap="round" />
+            <text id="lSales" x="600" y="40" fill="#8fe3b8" font-family="JetBrains Mono" font-weight="700" font-size="30">SALES ↑</text>
+            <text id="lProfit" x="300" y="445" fill="#ff8a76" font-family="JetBrains Mono" font-weight="700" font-size="30">PROFIT ↓</text>
+          </svg>
+          <div class="label mono" style="top:1180px;color:rgba(255,255,255,0.7);font-size:20px;line-height:1.5">One retailer studied · not a rule<br />Lewis, Singh &amp; Fay (2006)</div>
+        </div>
+      </div>
+
+      <!-- ================= S7 IT CAN WORK (32.7 - 38.633) ================= -->
+      <div id="s7" class="scene clip s-paper" data-start="32.7" data-duration="5.933" data-track-index="1" data-track-kind="graphics" style="z-index:7">
+        <div id="s7cam" class="cam">
+          <div id="t7a" class="ttl disp" style="color:var(--green);font-size:140px"><span class="w">It</span> <span class="w">can</span> <span class="w">work.</span></div>
+          <div id="t7b" class="ttl disp" style="color:var(--copper);font-size:96px;white-space:nowrap;left:120px;right:120px"><span class="w">Run</span> <span class="w">the</span> <span class="w">numbers.</span></div>
+          <div id="t7c" class="ttl disp" style="color:var(--green);font-size:100px;white-space:nowrap;left:120px;right:120px"><span class="w">Show</span> <span class="w">the</span> <span class="w">total.</span></div>
+          <div id="phoneWrap" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+            <div id="phone" class="phone">
+              <div class="screen">
+                <div class="pimg"></div>
+                <div class="ptitle">Linen Shirt</div>
+                <div class="pprice">$48</div>
+                <div id="ptot" class="ptotal">TOTAL INCL. DELIVERY: $53<br />ARRIVES THU</div>
+                <div class="pbtn">ADD TO CART</div>
+              </div>
+            </div>
+            <svg class="abs" style="left:300px;top:935px" width="480" height="150" viewBox="0 0 480 150">
+              <path id="tcircle" d="M240 14 C 400 8, 470 40, 462 74 C 452 118, 300 140, 150 132 C 50 126, 6 96, 18 62 C 34 22, 150 8, 270 18" fill="none" stroke="#c9733d" stroke-width="8" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div id="eq" class="abs mono" style="left:140px;right:140px;top:1262px;text-align:center;font-size:40px;color:var(--green)">
+            <span class="w">$48</span> <span class="w">+</span> <span class="w">$5</span> <span class="w">=</span> <span class="w" style="color:var(--copper)">$53</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= S8 SAME OFFER (38.633 - 40.967) ================= -->
+      <div id="s8" class="scene clip s-ink" data-start="38.633" data-duration="2.334" data-track-index="1" data-track-kind="graphics" style="z-index:8">
+        <div id="s8cam" class="cam">
+          <div id="t8a" class="ttl disp" style="color:var(--paper);font-size:140px"><span class="w">Same</span> <span class="w">offer.</span></div>
+          <div id="t8b" class="ttl disp" style="color:var(--amber);font-size:120px"><span class="w">Clear</span> <span class="w">numbers.</span></div>
+          <div id="mBefore" class="mini" style="left:150px;border:5px dashed #ff9a3c;background:rgba(255,154,60,0.07)">
+            <div class="mono" style="color:#ff9a3c;font-size:22px;margin-bottom:20px">Before</div>
+            <div style="height:120px;border-radius:12px;background:rgba(255,154,60,0.25);margin-bottom:18px"></div>
+            <div style="height:14px;border-radius:7px;background:rgba(255,154,60,0.35);margin-bottom:12px;width:90%"></div>
+            <div style="height:14px;border-radius:7px;background:rgba(255,154,60,0.35);margin-bottom:12px;width:80%"></div>
+            <div style="height:14px;border-radius:7px;background:rgba(255,154,60,0.35);margin-bottom:24px;width:70%"></div>
+            <div class="disp" style="color:#ff9a3c;font-size:56px">Price …?</div>
+          </div>
+          <div id="mAfter" class="mini" style="left:480px;background:#f7f2e8;color:#161616;box-shadow:0 30px 70px rgba(0,0,0,0.5)">
+            <div class="mono" style="color:var(--green2);font-size:22px;margin-bottom:20px">After</div>
+            <div style="height:120px;border-radius:12px;background:linear-gradient(135deg,#cdbfa6,#b79f7a);margin-bottom:18px"></div>
+            <div class="disp" style="font-size:40px;margin-bottom:10px">$48</div>
+            <div class="mono" style="background:#fff1d6;color:#7a4b00;border-radius:10px;padding:10px;font-size:17px;line-height:1.5;margin-bottom:16px">Total incl. delivery $53<br />Arrives Thu</div>
+            <div class="disp" style="background:var(--green);color:#fff;border-radius:12px;height:56px;display:flex;align-items:center;justify-content:center;font-size:28px">Add to cart</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= S9 END CARD (40.967 - 46.633) ================= -->
+      <div id="s9" class="scene clip s-end" data-start="40.967" data-duration="5.666" data-track-index="1" data-track-kind="graphics" style="z-index:9">
+        <div id="s9cam" class="cam">
+          <div id="t9a" class="ttl disp" style="top:330px;color:var(--paper);font-size:104px;line-height:1"><span class="w">12 questions.</span><br /><span class="w" style="color:var(--copper-lt)">12 fixes.</span></div>
+          <div id="t9b" class="ttl disp" style="top:380px;color:var(--copper-lt);font-size:118px;white-space:nowrap;left:100px;right:100px"><span class="w">The</span> <span class="w">playbook.</span></div>
+          <img id="cover" class="cover" src="assets/img/cover.png" alt="Book cover" />
+          <div id="cta" class="cta disp">Link in bio</div>
+          <div class="label mono" style="top:1210px;color:rgba(255,255,255,0.65);font-size:20px">Nerovique · Conversion Playbook</div>
+        </div>
+      </div>
+
+      <!-- ================= S10 LOOP FRAME (46.633 - 47.067) ================= -->
+      <div id="s10" class="scene clip s-paper" data-start="46.633" data-duration="0.434" data-track-index="1" data-track-kind="graphics" style="z-index:10">
+        <div class="belt"></div>
+        <svg class="box" viewBox="0 0 420 330">
+          <polygon points="20,90 210,30 400,90 210,150" fill="#d9a56b" />
+          <polygon points="20,90 210,150 210,320 20,260" fill="#c48a4f" />
+          <polygon points="400,90 210,150 210,320 400,260" fill="#a8723f" />
+          <polygon points="115,60 305,120 305,150 115,90" fill="#e9d3a8" opacity="0.9" />
+        </svg>
+        <div class="hook-title disp">Free<br />Shipping</div>
+      </div>
+
+      <div id="vig"></div>
+      <div id="grain"></div>
+
+      <audio id="vo" class="clip" data-start="0" data-duration="46.6" data-track-index="20" data-volume="1" src="assets/audio/vo.wav"></audio>
+      <audio id="sfx" class="clip" data-start="0" data-duration="47.067" data-track-index="21" data-volume="0.55" src="assets/audio/sfx.wav"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const W = (sel) => gsap.utils.toArray(sel + " .w");
+
+      // ---- reusable title entrances (varied on purpose) ----
+      const blurWords = (sel, t) => tl.fromTo(W(sel), { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.07, ease: "power2.out" }, t);
+      const slamWords = (sel, t) => tl.fromTo(W(sel), { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.2, stagger: 0.1, ease: "power4.in" }, t);
+      const riseMask = (sel, t) => tl.fromTo(W(sel), { opacity: 0, yPercent: 60, filter: "blur(6px)" }, { opacity: 1, yPercent: 0, filter: "blur(0px)", duration: 0.32, stagger: 0.08, ease: "expo.out" }, t);
+      const greyInk = (sel, t, col) => tl.fromTo(W(sel), { opacity: 0.25, color: "#8a8a8a" }, { opacity: 1, color: col, duration: 0.12, stagger: 0.09, ease: "none" }, t);
+      const outBlur = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(10px)", duration: 0.16, ease: "power2.in" }, t);
+      const shake = (sel, t, amp = 14) => tl.to(sel, { keyframes: [ { x: amp, y: -amp * 0.6 }, { x: -amp * 0.8, y: amp * 0.5 }, { x: amp * 0.5, y: amp * 0.3 }, { x: -amp * 0.3, y: -amp * 0.2 }, { x: 0, y: 0 } ], duration: 0.22, ease: "none" }, t);
+      const count = (sel, from, to, t, dur, pre = "", post = "") => {
+        const o = { v: from };
+        tl.to(o, { v: to, duration: dur, ease: "power3.out", onUpdate: () => { document.querySelector(sel).textContent = pre + Math.round(o.v) + post; } }, t);
+      };
+      const draw = (sel, t, dur, ease = "power2.inOut") => {
+        const p = document.querySelector(sel); const L = p.getTotalLength();
+        tl.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: dur, ease }, t);
+      };
+
+      // ================= S1 HOOK =================
+      // frame 0 already shows the hook; the world moves underneath it
+      tl.fromTo("#belt", { backgroundPositionX: "0px" }, { backgroundPositionX: "-240px", duration: 2.4, ease: "none" }, 0);
+      tl.fromTo("#box", { x: 60 }, { x: -20, duration: 1.33, ease: "power2.out" }, 0);
+      tl.set("#strike", { scaleX: 0 }, 0);
+      tl.to("#strike", { scaleX: 1, duration: 0.18, ease: "power3.out" }, 1.2);
+      tl.fromTo("#stamp", { opacity: 0, scale: 2.2, rotation: -14 }, { opacity: 1, scale: 1, rotation: -7, duration: 0.16, ease: "power4.in" }, 1.333);
+      shake("#s1cam", 1.49, 18);
+      tl.to("#box", { y: 40, rotation: 4, duration: 0.2, ease: "power2.out" }, 1.49);
+      // whip out
+      tl.to("#s1cam", { x: -1100, filter: "blur(18px)", duration: 0.2, ease: "power3.in" }, 2.2);
+
+      // ================= S2 =================
+      tl.fromTo("#s2cam", { x: 1100, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 2.4);
+      blurWords("#t2a", 2.5);
+      tl.fromTo("#receipt", { clipPath: "inset(0 0 100% 0)", y: -40 }, { clipPath: "inset(0 0 0% 0)", y: 0, duration: 1.1, ease: "power2.out" }, 2.6);
+      tl.set("#rcar", { opacity: 0 }, 2.4);
+      tl.fromTo("#rcar", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25, ease: "expo.out" }, 3.6);
+      tl.set("#t2b", { opacity: 0 }, 2.4);
+      outBlur("#t2a", 4.4);
+      tl.set("#t2b", { opacity: 1 }, 4.5);
+      slamWords("#t2b", 4.5);
+      draw("#rcpath", 4.75, 0.45);
+      shake("#s2cam", 4.72, 8);
+      tl.fromTo("#iris", { scale: 0 }, { scale: 0.001, duration: 0.01 }, 2.4);
+      tl.to("#iris", { scale: 14, duration: 0.33, ease: "power3.in" }, 5.7);
+
+      // ================= S3 FIX 06 =================
+      tl.fromTo("#s3flood", { opacity: 1 }, { opacity: 0, duration: 0.45, ease: "power2.inOut" }, 6.08);
+      tl.fromTo("#fixlab", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 6.15);
+      ["#n01", "#n02", "#n03", "#n04", "#n05", "#n06"].forEach((id, i) => {
+        const t = 6.15 + i * 0.1;
+        tl.set(id, { opacity: 0 }, 6.033);
+        tl.set(id, { opacity: 1 }, t);
+        tl.fromTo(id, { yPercent: 100 }, { yPercent: 0, duration: i === 5 ? 0.35 : 0.1, ease: i === 5 ? "expo.out" : "none" }, t);
+        if (i < 5) { tl.to(id, { yPercent: -100, duration: 0.1, ease: "none" }, t + 0.1); tl.set(id, { opacity: 0 }, t + 0.2); }
+      });
+      greyInk("#q3", 7.0, "#f1ebdf");
+      tl.fromTo("#s3cam", { scale: 1 }, { scale: 1.05, duration: 3.0, ease: "power1.inOut" }, 6.6);
+      tl.to("#s3cam", { y: -260, opacity: 0, filter: "blur(14px)", duration: 0.25, ease: "power3.in" }, 9.48);
+
+      // ================= S4 MATH =================
+      tl.set(["#t4b", "#t4c", "#t4d", "#t4e", "#cardB", "#delta", "#delta2", "#kept", "#keptLab", "#dline", "#ord", "#ordLab", "#track", "#zoomDot", "#fRed", "#fAmb"], { opacity: 0 }, 9.733);
+      tl.fromTo("#s4cam", { y: 260, filter: "blur(14px)" }, { y: 0, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 9.733);
+      tl.fromTo("#exl", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 9.9);
+      riseMask("#t4a", 9.85);
+      tl.fromTo("#cardA", { y: 160, opacity: 0, rotation: 3 }, { y: 0, opacity: 1, rotation: 0, duration: 0.6, ease: "expo.out" }, 10.0);
+      count("#totA", 0, 53, 10.6, 0.9, "$");
+      // B arrives: A carried to the left and shrinks
+      outBlur("#t4a", 13.05);
+      tl.set("#t4b", { opacity: 1 }, 13.2);
+      blurWords("#t4b", 13.2);
+      tl.to("#cardA", { x: -60, y: -150, scale: 0.6, opacity: 0.55, filter: "blur(2px)", duration: 0.5, ease: "power3.inOut" }, 13.2);
+      tl.fromTo("#cardB", { x: 600, opacity: 1, filter: "blur(16px)" }, { x: 60, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 13.3);
+      tl.fromTo("#cardB", { scale: 0.6, y: 160 }, { scale: 0.6, y: 160, duration: 0.01 }, 13.3);
+      count("#totB", 0, 52, 13.8, 0.8, "$");
+      // $1 less
+      outBlur("#t4b", 16.12);
+      tl.set("#t4c", { opacity: 1 }, 16.267);
+      slamWords("#t4c", 16.267);
+      tl.to("#cardA", { opacity: 0.85, filter: "blur(0px)", duration: 0.3 }, 16.3);
+      tl.fromTo("#delta", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 16.5);
+      tl.fromTo("#delta2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 16.8);
+      // you keep less: red flood, cards out
+      outBlur("#t4c", 18.5);
+      tl.to(["#cardA", "#cardB", "#delta", "#delta2"], { opacity: 0, filter: "blur(12px)", y: "+=60", duration: 0.2, ease: "power2.in" }, 18.5);
+      tl.to("#fRed", { opacity: 1, duration: 0.4, ease: "power2.inOut" }, 18.55);
+      tl.set("#t4d", { opacity: 1 }, 18.633);
+      riseMask("#t4d", 18.633);
+      tl.fromTo("#kept", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 18.75);
+      count("#kept", 24, 21, 19.3, 1.4, "$");
+      tl.fromTo("#keptLab", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 19.1);
+      tl.set("#dline", { opacity: 1 }, 19.2);
+      draw("#dpath", 19.3, 1.4, "power2.in");
+      // +15 orders: amber flood
+      outBlur(["#t4d", "#kept", "#keptLab", "#dline"], 22.1);
+      tl.to("#fAmb", { opacity: 1, duration: 0.4, ease: "power2.inOut" }, 22.15);
+      tl.set("#t4e", { opacity: 1 }, 22.267);
+      slamWords("#t4e", 22.267);
+      tl.fromTo("#ord", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 22.4);
+      count("#ord", 100, 115, 22.9, 1.6);
+      tl.fromTo("#ordLab", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 22.8);
+      tl.set("#track", { opacity: 1 }, 22.6);
+      tl.fromTo("#fill1", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.out" }, 22.6);
+      tl.fromTo("#fill2", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "power3.out" }, 23.3);
+      // zoom through into red
+      tl.set("#zoomDot", { opacity: 1, scale: 0 }, 25.1);
+      tl.to("#zoomDot", { scale: 26, duration: 0.42, ease: "power3.in" }, 25.12);
+
+      // ================= S5 BREAK EVEN =================
+      tl.fromTo("#jt", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 25.533);
+      slamWords("#s5", 25.62);
+      shake("#s5cam", 25.82, 16);
+      tl.to("#s5cam", { opacity: 0.6, duration: 0.1, ease: "none" }, 26.93); // dip before hard cut
+
+      // ================= S6 STUDY =================
+      tl.set("#t6b", { opacity: 0 }, 27.033);
+      tl.set(["#lSales", "#lProfit"], { opacity: 0 }, 27.033);
+      blurWords("#t6a", 27.1);
+      draw("#pSales", 27.2, 1.6, "power2.out");
+      tl.set("#pProfit", { opacity: 0 }, 27.033);
+      tl.to("#lSales", { opacity: 1, duration: 0.3 }, 28.6);
+      outBlur("#t6a", 29.85);
+      tl.set("#t6b", { opacity: 1 }, 30.0);
+      greyInk("#t6b", 30.0, "#ff8a76");
+      tl.to("#pSales", { opacity: 0.35, duration: 0.3 }, 30.0);
+      tl.set("#pProfit", { opacity: 1 }, 30.1);
+      draw("#pProfit", 30.1, 1.3, "power2.in");
+      tl.to("#lProfit", { opacity: 1, duration: 0.3 }, 31.3);
+      tl.fromTo("#s6cam", { scale: 1 }, { scale: 1.04, duration: 5.6, ease: "power1.inOut" }, 27.033);
+      // colour flood exit to paper
+      tl.to("#s6cam", { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, 32.5);
+
+      // ================= S7 IT CAN WORK =================
+      tl.set(["#t7b", "#t7c"], { opacity: 0 }, 32.7);
+      tl.fromTo("#s7", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(80% at 50% 50%)", duration: 0.35, ease: "power3.out" }, 32.7);
+      riseMask("#t7a", 32.8);
+      tl.fromTo("#phone", { y: 400, rotation: -4 }, { y: 0, rotation: 0, duration: 0.7, ease: "expo.out" }, 32.85);
+      tl.set("#eq", { opacity: 0 }, 32.7);
+      outBlur("#t7a", 34.48);
+      tl.set("#t7b", { opacity: 1 }, 34.633);
+      slamWords("#t7b", 34.633);
+      tl.set("#eq", { opacity: 1 }, 34.7);
+      tl.fromTo(W("#eq"), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.18, stagger: 0.12, ease: "expo.out" }, 34.75);
+      outBlur("#t7b", 35.85);
+      tl.set("#t7c", { opacity: 1 }, 36.0);
+      blurWords("#t7c", 36.0);
+      tl.to("#eq", { opacity: 0, filter: "blur(8px)", duration: 0.2 }, 35.9);
+      tl.to("#phoneWrap", { scale: 1.12, transformOrigin: "540px 1150px", duration: 0.8, ease: "power2.inOut" }, 36.05);
+      tl.fromTo("#ptot", { backgroundColor: "#fff1d6" }, { backgroundColor: "#ffd98a", duration: 0.3 }, 36.4);
+      draw("#tcircle", 36.5, 0.6, "power2.out");
+      tl.to("#s7cam", { x: -1100, filter: "blur(18px)", duration: 0.2, ease: "power3.in" }, 38.43);
+
+      // ================= S8 SAME OFFER =================
+      tl.set("#t8b", { opacity: 0 }, 38.633);
+      tl.fromTo("#s8cam", { x: 1100, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, 38.633);
+      blurWords("#t8a", 38.7);
+      tl.fromTo("#mBefore", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 38.75);
+      tl.fromTo("#mAfter", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 38.85);
+      outBlur("#t8a", 39.52);
+      tl.set("#t8b", { opacity: 1 }, 39.667);
+      riseMask("#t8b", 39.667);
+      tl.to("#mBefore", { opacity: 0.35, scale: 0.94, duration: 0.35, ease: "power2.out" }, 39.7);
+      tl.to("#mAfter", { scale: 1.08, y: -20, duration: 0.45, ease: "back.out(1.4)" }, 39.7);
+      // object becomes the world: after-card grows past the frame
+      tl.to("#mAfter", { scale: 6, opacity: 0, duration: 0.3, ease: "power3.in" }, 40.68);
+
+      // ================= S9 END =================
+      tl.set("#t9b", { opacity: 0 }, 40.967);
+      tl.set("#cta", { opacity: 0 }, 40.967);
+      tl.fromTo("#cover", { y: 220, scale: 0.8, rotation: 6, opacity: 0 }, { y: 0, scale: 1, rotation: -2, opacity: 1, duration: 0.8, ease: "expo.out" }, 41.0);
+      riseMask("#t9a", 41.15);
+      outBlur("#t9a", 43.42);
+      tl.set("#t9b", { opacity: 1 }, 43.567);
+      slamWords("#t9b", 43.567);
+      tl.fromTo("#cta", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, 43.95);
+      tl.fromTo("#s9cam", { scale: 1 }, { scale: 1.03, duration: 5.6, ease: "power1.inOut" }, 41.0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
