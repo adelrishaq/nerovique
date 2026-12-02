@@ -472,10 +472,11 @@ def update(scene, *_):
     for e_, r in WHEELS: e_.rotation_euler = (0, SPEED * t / r, 0)
     a = SPEED * t / 0.85
     for rod, sgn in RODS:
+        # box() bakes its position into the mesh, so these are offsets from rest
         if abs(sgn) > 5:   # piston slides
-            rod.location = (3.5 + 0.35 * math.cos(a), (1 if sgn > 0 else -1) * 1.24, 1.25)
+            rod.location = (0.35 * math.cos(a), 0, 0)
         else:
-            rod.location = (0.5 + 0.38 * math.cos(a), sgn * 1.24, 1.1 + 0.38 * math.sin(a))
+            rod.location = (0.38 * math.cos(a), 0, 0.38 * math.sin(a))
     sky_f = ease(bt); sky_build.inputs[0].default_value = sky_f
     ice_build.inputs[0].default_value = ease(bt * 1.3)
     for o in TERRAIN:
