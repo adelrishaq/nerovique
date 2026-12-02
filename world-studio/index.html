@@ -1,0 +1,302 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Nerovique world reel</title>
+<style>
+@font-face{font-family:Cap;src:url(assets/InterDisplay-Black.otf)}
+@font-face{font-family:UI;src:url(assets/Inter-SemiBold.otf)}
+@font-face{font-family:UIB;src:url(assets/Inter-Bold.otf)}
+@font-face{font-family:Anton;src:url(assets/anton.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#f1ebdf}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.ov{position:absolute;will-change:transform,opacity}
+/* captions */
+#cap{position:absolute;left:90px;width:900px;top:1060px;text-align:center;font-family:Cap;font-size:92px;line-height:1.02;color:#fff;
+ -webkit-text-stroke:14px #14120f;paint-order:stroke fill;letter-spacing:-1px}
+#cap .w{display:inline-block;margin:0 10px;transform-origin:50% 70%}
+#cap .k{color:#ffc94a}
+/* product page card (top) */
+#page{left:120px;top:300px;width:840px;background:#141a17;border-radius:26px;box-shadow:0 18px 50px rgba(30,20,10,.35);overflow:visible;color:#e9efe9;font-family:UI}
+#page .bar{height:62px;display:flex;align-items:center;gap:12px;padding:0 26px;border-bottom:2px solid #26302b;font-size:25px;color:#8fa39a}
+#page .dot{width:14px;height:14px;border-radius:50%}
+#page .body{padding:26px 30px 30px;font-family:UIB;font-size:44px;line-height:1.18;min-height:110px;color:#fff}
+#page .caret{display:inline-block;width:20px;height:44px;background:#c9733d;vertical-align:-6px;margin-left:4px}
+#page .lab{font-family:UI;font-size:24px;letter-spacing:3px;color:#c9733d;margin-bottom:12px}
+#ring{position:absolute;left:-30px;top:40px;width:900px;height:240px;overflow:visible}
+#stamp{position:absolute;right:-24px;top:-40px;font-family:Anton;font-size:64px;color:#d9432f;border:7px solid #d9432f;border-radius:14px;padding:4px 20px;background:rgba(241,235,223,.92);letter-spacing:2px}
+/* support bubble */
+#bub{left:330px;top:560px;width:630px;background:#fff;border-radius:30px 30px 8px 30px;box-shadow:0 14px 40px rgba(40,25,10,.25);font-family:UIB;font-size:44px;color:#14120f;padding:24px 30px}
+#bub .lab{font-family:UI;font-size:24px;letter-spacing:3px;color:#1d5a43;margin-bottom:10px}
+/* REC frame */
+#rec{left:60px;top:250px;width:960px;height:1340px}
+#rec i{position:absolute;width:90px;height:90px;border:0 solid rgba(255,255,255,.95)}
+#rec .a{left:0;top:0;border-left-width:8px;border-top-width:8px}
+#rec .b{right:0;top:0;border-right-width:8px;border-top-width:8px}
+#rec .c{left:0;bottom:0;border-left-width:8px;border-bottom-width:8px}
+#rec .d{right:0;bottom:0;border-right-width:8px;border-bottom-width:8px}
+#rec .lbl{position:absolute;left:40px;bottom:40px;font-family:UIB;font-size:34px;color:#fff;letter-spacing:3px;display:flex;align-items:center;gap:14px;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+#rec .rd{width:22px;height:22px;border-radius:50%;background:#d9432f}
+/* honesty chip */
+#chip{left:540px;top:760px;font-family:UI;font-size:27px;color:#f1ebdf;background:rgba(18,58,44,.92);padding:12px 20px;border-radius:999px;white-space:nowrap;transform-origin:0 50%}
+/* question marks */
+.qm{position:absolute;font-family:Cap;font-size:110px;color:#ffc94a;-webkit-text-stroke:10px #14120f;paint-order:stroke fill}
+/* 12 cards */
+#grid{left:150px;top:300px;width:780px;height:600px}
+.card{position:absolute;width:168px;height:176px;border-radius:24px;background:#fff;box-shadow:0 10px 26px rgba(40,25,10,.25);display:flex;align-items:center;justify-content:center;font-family:Cap;font-size:96px;color:#14120f}
+.card .ok{position:absolute;inset:0;border-radius:24px;background:#1d5a43;color:#f1ebdf;display:flex;align-items:center;justify-content:center;font-size:96px}
+.card .n{position:absolute;left:14px;top:10px;font-family:UIB;font-size:24px;color:#8a7f72}
+/* link pill */
+#pill{left:300px;top:330px;width:480px;height:96px;border-radius:999px;background:#c9733d;color:#fff;font-family:Cap;font-size:52px;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(120,60,20,.35)}
+</style></head>
+<body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+
+<div id="page" class="ov"><div class="bar"><span class="dot" style="background:#d9432f"></span><span class="dot" style="background:#ffc94a"></span><span class="dot" style="background:#8fe3b8"></span><span style="margin-left:10px">your-store.com/products/backpack</span></div>
+ <div class="body"><div class="lab" id="plab">PRODUCT PAGE</div><span id="ptxt"></span><span class="caret" id="caret"></span></div>
+ <svg id="ring" viewBox="0 0 900 240"><path id="ringp" d="M120 70 C 260 10, 700 0, 840 60 C 920 100, 880 200, 700 225 C 480 255, 160 240, 70 190 C 10 150, 40 90, 150 60" fill="none" stroke="#d9432f" stroke-width="10" stroke-linecap="round"/></svg>
+ <div id="stamp">NO ANSWER</div>
+</div>
+<div id="bub" class="ov"><div class="lab">SUPPORT INBOX · TOP QUESTION</div><span id="btxt"></span></div>
+<div id="rec" class="ov"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><div class="lbl"><span class="rd"></span>FIX 10 / 12</div></div>
+<div id="chip" class="ov">Fictional example from the book · Ch. 10</div>
+<div class="qm ov" id="q1">?</div><div class="qm ov" id="q2">?</div><div class="qm ov" id="q3">?</div>
+<div id="grid" class="ov"></div>
+<div id="pill" class="ov">Link in bio</div>
+<div id="cap"></div>
+
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const W = await (await fetch('words.json')).json();
+const END = 30.6;
+// ---------- helpers ----------
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lin=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);              // ease out cubic
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const elastic=x=>x===0?0:x===1?1:Math.pow(2,-10*x)*Math.sin((x*10-.75)*2*Math.PI/3)+1;
+const mix=(a,b,k)=>a+(b-a)*k;
+const T=i=>W[i][1];
+
+// ---------- three setup ----------
+const canvas=document.getElementById('gl');
+const R=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+R.setPixelRatio(1); R.setSize(1080,1920,false);
+R.shadowMap.enabled=true; R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.toneMapping=THREE.ACESFilmicToneMapping; R.toneMappingExposure=1.05;
+R.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+// sky gradient
+const sk=document.createElement('canvas'); sk.width=8; sk.height=512; const sg=sk.getContext('2d');
+const gr=sg.createLinearGradient(0,0,0,512); gr.addColorStop(0,'#e9b896'); gr.addColorStop(.42,'#f3d9bf'); gr.addColorStop(.62,'#f6e8d6'); gr.addColorStop(1,'#efd2b6');
+sg.fillStyle=gr; sg.fillRect(0,0,8,512); const skyT=new THREE.CanvasTexture(sk); skyT.colorSpace=THREE.SRGBColorSpace; scene.background=skyT;
+scene.fog=new THREE.Fog(0xf1dcc6,9,30);
+const cam=new THREE.PerspectiveCamera(40,1080/1920,0.1,100);
+scene.add(new THREE.HemisphereLight(0xfff0de,0xb08f74,1.35));
+const sun=new THREE.DirectionalLight(0xffd6ae,2.4); sun.position.set(-5,8,6); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:30}); sun.shadow.bias=-0.0006; sun.shadow.radius=4;
+scene.add(sun);
+const M=(c,r=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:0});
+// ground + plaza
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),M(0xe7dccb,1)); ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
+const plaza=new THREE.Mesh(new THREE.CircleGeometry(4.2,64),M(0xdccdb8,1)); plaza.rotation.x=-Math.PI/2; plaza.position.y=.005; plaza.receiveShadow=true; scene.add(plaza);
+// buildings (rise from below)
+const pal=[0xc9733d,0x1d5a43,0xe8d5b5,0xb9846a,0x2e6b54,0xd9a173,0xa86a4a,0xe2c39b];
+const blds=[];
+const bspec=[[-8.5,-13,2.4,4.2],[-5.4,-14,2.6,5.4],[-2.2,-15,2.2,4.6],[1.0,-14.5,2.8,6.0],[4.4,-13.5,2.4,4.4],[7.6,-14,2.6,5.6],[-11,-10,2,3.0],[11,-10.5,2.2,3.4]];
+bspec.forEach(([x,z,w,h],i)=>{const g=new THREE.Group(); const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,w*.8),M(pal[i%pal.length])); b.position.y=h/2; b.castShadow=b.receiveShadow=true; g.add(b);
+  const win=M(0xf6e7cf,.6); for(let r=0;r<Math.floor(h/1.1);r++)for(let c=0;c<2;c++){const m=new THREE.Mesh(new THREE.BoxGeometry(w*.22,.5,.05),win); m.position.set((c-.5)*w*.45,.9+r*1.05,w*.4+.03); g.add(m);}
+  const roof=new THREE.Mesh(new THREE.BoxGeometry(w*1.06,.18,w*.86),M(0x3b2f27)); roof.position.y=h+.09; g.add(roof);
+  g.position.set(x,0,z); g.userData={h,d:i*.09}; scene.add(g); blds.push(g);});
+// hills (soft, far)
+[[-12,-24,9,0xd9a98c],[0,-28,12,0xcf9b86],[13,-25,10,0xdcb196],[-22,-30,12,0xc8988a],[24,-30,12,0xd3a38e]].forEach(([x,z,r,c])=>{const h=new THREE.Mesh(new THREE.SphereGeometry(r,10,6,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:c,roughness:1,flatShading:true})); h.scale.y=.55; h.position.set(x,-.2,z); scene.add(h);});
+// trees
+const trees=[];
+[[-3.6,-2.6],[3.9,-2.2],[-5.6,-4.4],[5.8,-4.8],[-2.2,-5.6],[2.6,-6]].forEach(([x,z],i)=>{const g=new THREE.Group();
+ const tr=new THREE.Mesh(new THREE.CylinderGeometry(.08,.1,.7,8),M(0x6b4a33)); tr.position.y=.35; tr.castShadow=true; g.add(tr);
+ const c1=new THREE.Mesh(new THREE.ConeGeometry(.62,1.3,7),M(0x2e6b54)); c1.position.y=1.15; c1.castShadow=true; g.add(c1);
+ const c2=new THREE.Mesh(new THREE.ConeGeometry(.46,1.0,7),M(0x3c7d62)); c2.position.y=1.7; c2.castShadow=true; g.add(c2);
+ g.position.set(x,0,z); g.userData={d:i*.08}; scene.add(g); trees.push(g);});
+// lamp post
+const lamp=new THREE.Group(); {const p=new THREE.Mesh(new THREE.CylinderGeometry(.05,.06,3,10),M(0x2b2724)); p.position.y=1.5; p.castShadow=true; lamp.add(p);
+ const h=new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),new THREE.MeshStandardMaterial({color:0xffe2b0,emissive:0xffc47a,emissiveIntensity:.9})); h.position.y=3.05; lamp.add(h);} lamp.position.set(3.0,0,-1.4); scene.add(lamp);
+// pedestal + backpack
+const ped=new THREE.Mesh(new THREE.CylinderGeometry(.62,.7,.62,40),M(0x1d5a43,.7)); ped.position.set(.95,.31,-.1); ped.castShadow=ped.receiveShadow=true; scene.add(ped);
+const bag=new THREE.Group();
+{const body=new THREE.Mesh(new RoundedBoxGeometry(.78,1.0,.44,6,.16),M(0xc9733d,.75)); body.position.y=.5; body.castShadow=true; bag.add(body);
+ const pk=new THREE.Mesh(new RoundedBoxGeometry(.56,.42,.16,5,.08),M(0xa95c2f,.8)); pk.position.set(0,.32,.25); pk.castShadow=true; bag.add(pk);
+ const zip=new THREE.Mesh(new THREE.BoxGeometry(.4,.025,.02),M(0x3b2f27)); zip.position.set(0,.47,.335); bag.add(zip);
+ const hd=new THREE.Mesh(new THREE.TorusGeometry(.12,.03,8,20,Math.PI),M(0x3b2f27)); hd.position.set(0,1.0,0); bag.add(hd);
+ const tag=new THREE.Mesh(new THREE.BoxGeometry(.12,.16,.02),M(0xf1ebdf)); tag.position.set(.3,.82,.23); bag.add(tag);}
+bag.position.set(.95,.62,-.1); scene.add(bag);
+// laptop
+const lap=new THREE.Group();
+{const base=new THREE.Mesh(new RoundedBoxGeometry(.9,.04,.62,3,.02),M(0x8c9196,.45)); base.castShadow=true; lap.add(base);
+ const lid=new THREE.Group(); lid.position.set(0,.02,-.31); const scr=new THREE.Mesh(new RoundedBoxGeometry(.9,.6,.03,3,.015),M(0x8c9196,.45)); scr.position.y=.3; scr.castShadow=true; lid.add(scr);
+ const glow=new THREE.Mesh(new THREE.PlaneGeometry(.8,.5),new THREE.MeshStandardMaterial({color:0xcfe9dc,emissive:0x9fd8bf,emissiveIntensity:.6})); glow.position.set(0,.3,.017); lid.add(glow);
+ lid.rotation.x=-.25; lap.add(lid); lap.userData.lid=lid;}
+lap.visible=false; scene.add(lap);
+// book
+const loader=new THREE.TextureLoader();
+const coverT=await loader.loadAsync('assets/cover.png'); coverT.colorSpace=THREE.SRGBColorSpace; coverT.anisotropy=8;
+const pages=M(0xf3ead8,.9), bkM=M(0x123a2c,.7);
+const book=new THREE.Mesh(new THREE.BoxGeometry(1.075*.9,1.442*.9,.14),[pages,bkM,pages,pages,new THREE.MeshStandardMaterial({map:coverT,roughness:.55}),bkM]);
+book.castShadow=true; book.scale.setScalar(1.25); book.visible=false; scene.add(book);
+
+// ---------- character (drawn 2D, lives in the 3D world) ----------
+const cc=document.createElement('canvas'); cc.width=512; cc.height=1024; const cx=cc.getContext('2d');
+const charT=new THREE.CanvasTexture(cc); charT.colorSpace=THREE.SRGBColorSpace; charT.anisotropy=8;
+const hero=new THREE.Mesh(new THREE.PlaneGeometry(1.25,2.5),new THREE.MeshBasicMaterial({map:charT,transparent:true,alphaTest:.02,side:THREE.DoubleSide}));
+hero.position.set(-.45,1.25,.2); scene.add(hero);
+const blob=new THREE.Mesh(new THREE.CircleGeometry(.42,32),new THREE.MeshBasicMaterial({color:0x5a3f2c,transparent:true,opacity:.28,depthWrite:false}));
+blob.rotation.x=-Math.PI/2; blob.scale.set(1,.45,1); blob.position.set(-.45,.012,.25); scene.add(blob);
+const INK='#14120f';
+function drawHero(p){ // p: {armL,armR,eyes,mouth,bob,step,hold,lean,blush}
+  const g=cx; g.clearRect(0,0,512,1024); g.save(); g.translate(256,1024-40+(p.bob||0)); g.rotate((p.lean||0));
+  g.lineCap='round'; g.lineJoin='round';
+  // legs
+  const s=p.step||0;
+  g.strokeStyle=INK; g.lineWidth=16;
+  [[-38,s*22],[38,-s*22]].forEach(([x,o])=>{g.beginPath(); g.moveTo(x,-330); g.quadraticCurveTo(x+o*.4,-200,x+o,-70); g.stroke();
+    g.fillStyle='#6b4a33'; g.beginPath(); g.ellipse(x+o+10,-52,40,26,0,0,Math.PI*2); g.fill(); g.lineWidth=8; g.stroke(); g.lineWidth=16;});
+  // body (coat)
+  g.fillStyle='#1d5a43'; g.strokeStyle=INK; g.lineWidth=9;
+  g.beginPath(); g.moveTo(-92,-610); g.quadraticCurveTo(0,-650,92,-610); g.lineTo(120,-320); g.quadraticCurveTo(0,-290,-120,-320); g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle='rgba(255,255,255,.18)'; g.lineWidth=6; g.beginPath(); g.moveTo(0,-600); g.lineTo(0,-310); g.stroke();
+  // buttons
+  g.fillStyle='#c9733d'; [-540,-470,-400].forEach(y=>{g.beginPath(); g.arc(18,y,9,0,7); g.fill();});
+  // arms
+  const arm=(sx,ang)=>{g.save(); g.translate(sx,-585); g.rotate(ang); g.strokeStyle=INK; g.lineWidth=40; g.beginPath(); g.moveTo(0,0); g.lineTo(0,200); g.stroke();
+     g.strokeStyle='#1d5a43'; g.lineWidth=26; g.beginPath(); g.moveTo(0,0); g.lineTo(0,196); g.stroke();
+     g.fillStyle='#fbfaf6'; g.strokeStyle=INK; g.lineWidth=8; g.beginPath(); g.arc(0,222,30,0,7); g.fill(); g.stroke(); g.restore();};
+  arm(-88,p.armL??0.25); arm(88,p.armR??-0.25);
+  // scarf/collar copper
+  g.fillStyle='#c9733d'; g.strokeStyle=INK; g.lineWidth=8; g.beginPath(); g.ellipse(0,-616,92,30,0,0,7); g.fill(); g.stroke();
+  // head
+  g.fillStyle='#fbfaf6'; g.lineWidth=9; g.beginPath(); g.arc(0,-760,112,0,7); g.fill(); g.stroke();
+  // beanie
+  g.fillStyle='#c9733d'; g.beginPath(); g.moveTo(-112,-770); g.bezierCurveTo(-112,-905,112,-905,112,-770); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle='#a95c2f'; g.beginPath(); g.roundRect(-122,-800,244,46,20); g.fill(); g.stroke();
+  g.fillStyle='#f1ebdf'; g.beginPath(); g.arc(0,-892,26,0,7); g.fill(); g.stroke();
+  // face
+  g.strokeStyle=INK; g.fillStyle=INK; g.lineWidth=10;
+  const e=p.eyes||'dot', ey=-722;
+  if(e==='dot'){[-40,40].forEach(x=>{g.beginPath(); g.ellipse(x,ey,10,14,0,0,7); g.fill();});}
+  if(e==='happy'){[-40,40].forEach(x=>{g.beginPath(); g.arc(x,ey+8,18,Math.PI*1.1,Math.PI*1.9); g.stroke();});}
+  if(e==='flat'){[-40,40].forEach(x=>{g.beginPath(); g.moveTo(x-18,ey); g.lineTo(x+18,ey); g.stroke();});}
+  if(e==='wide'){[-40,40].forEach(x=>{g.fillStyle='#fff'; g.beginPath(); g.arc(x,ey,19,0,7); g.fill(); g.stroke(); g.fillStyle=INK; g.beginPath(); g.arc(x+3,ey+2,8,0,7); g.fill();});}
+  // brows for confusion
+  if(p.brow){g.lineWidth=8; g.beginPath(); g.moveTo(-60,ey-38); g.lineTo(-22,ey-30-p.brow*10); g.stroke(); g.beginPath(); g.moveTo(22,ey-30+p.brow*8); g.lineTo(60,ey-42); g.stroke();}
+  const m=p.mouth||'smile', my=-680; g.lineWidth=9;
+  if(m==='smile'){g.beginPath(); g.arc(0,my-12,24,.2*Math.PI,.8*Math.PI); g.stroke();}
+  if(m==='grin'){g.fillStyle='#7a2b20'; g.beginPath(); g.arc(0,my-14,30,0,Math.PI); g.closePath(); g.fill(); g.stroke();}
+  if(m==='flat'){g.beginPath(); g.moveTo(-18,my); g.lineTo(18,my); g.stroke();}
+  if(m==='o'){g.beginPath(); g.ellipse(0,my,13,17,0,0,7); g.stroke();}
+  if(m==='wavy'){g.beginPath(); g.moveTo(-26,my); g.quadraticCurveTo(-13,my-12,0,my); g.quadraticCurveTo(13,my+12,26,my); g.stroke();}
+  if(p.blush){g.fillStyle='rgba(217,67,47,.28)'; [-70,70].forEach(x=>{g.beginPath(); g.ellipse(x,-700,20,11,0,0,7); g.fill();});}
+  g.restore(); charT.needsUpdate=true;
+}
+
+// ---------- DOM refs ----------
+const $=id=>document.getElementById(id);
+const page=$('page'),ptxt=$('ptxt'),plab=$('plab'),caret=$('caret'),ringp=$('ringp'),stamp=$('stamp'),bub=$('bub'),btxt=$('btxt'),rec=$('rec'),chip=$('chip'),grid=$('grid'),pill=$('pill'),cap=$('cap');
+const RL=ringp.getTotalLength(); ringp.style.strokeDasharray=RL;
+const cards=[]; for(let i=0;i<12;i++){const d=document.createElement('div'); d.className='card'; d.innerHTML=`<span class="n">${i+1}</span>?<div class="ok">✓</div>`; d.style.left=(i%4)*204+'px'; d.style.top=Math.floor(i/4)*204+'px'; grid.appendChild(d); cards.push(d);}
+const set=(el,o,tf)=>{el.style.opacity=o; if(tf!==undefined) el.style.transform=tf;};
+
+// captions: [first,last,key]
+const PH=[[0,0,0],[1,1,1],[2,2,2],[3,5,4],[6,8,8],[9,11,9],[12,13,13],[14,16,16],[17,20,19],[21,23,23],[24,24,24],[25,27,27],[28,28,28],[29,30,29],[31,31,31],[32,33,-1],[34,35,34],[36,36,-1],[37,39,39],[40,41,41],[42,43,-1],[44,44,44],[45,46,45],[47,48,48],[49,51,49],[52,53,53],[54,55,55],[56,57,57],[58,62,62]];
+let lastPh=-2;
+function captions(t){
+  let k=-1; for(let i=0;i<PH.length;i++){ if(t>=T(PH[i][0])-0.04) k=i; }
+  if(k>=0){ const nx=k+1<PH.length?T(PH[k+1][0])-0.04:END; const lastEnd=W[PH[k][1]][2]; if(t>Math.max(nx, lastEnd+0.9) ) k=-1; if(k===24 && t>24.95) k=-1; }
+  if(k!==lastPh){ cap.innerHTML = k<0?'' : W.slice(PH[k][0],PH[k][1]+1).map((w,j)=>`<span class="w${PH[k][0]+j===PH[k][2]?' k':''}">${w[0].replace(/"/g,'')}</span>`).join(''); lastPh=k; }
+  if(k<0) return;
+  const spans=cap.children; for(let j=0;j<spans.length;j++){ const wi=PH[k][0]+j; const a=lin(t,T(wi)-0.05,T(wi)+0.1); const s=mix(.6,1,back(a)); spans[j].style.opacity=a>0?1:0; spans[j].style.transform=`scale(${s}) translateY(${(1-eo(a))*18}px)`; }
+}
+function typed(t,a,b,str){ const n=Math.round(str.length*lin(t,a,b)); return str.slice(0,n); }
+
+// ---------- timeline ----------
+window.renderAt=function(t){
+  // colour: grey world first 3.3 s, then flood
+  const col=eo(lin(t,3.3,4.1)); canvas.style.filter=`grayscale(${1-col}) brightness(${mix(1.06,1,col)}) contrast(${mix(.92,1,col)})`;
+  // world builds
+  blds.forEach(b=>{const k=eo(lin(t,3.4+b.userData.d,4.6+b.userData.d)); b.position.y=mix(-b.userData.h-0.5,0,k); b.visible=k>0;});
+  trees.forEach(g=>{const k=back(lin(t,3.9+g.userData.d,4.5+g.userData.d)); g.scale.setScalar(Math.max(.001,k)); g.visible=k>0.001;});
+  lamp.visible=t>4.2; lamp.scale.setScalar(Math.max(.001,back(lin(t,4.2,4.7))));
+  // bag: idle spin; showcase spin at "Here's a fictional backpack"
+  const show=eio(lin(t,10.2,12.3));
+  bag.rotation.y = -0.5 + Math.sin(t*0.8)*0.12 + show*Math.PI*2;
+  bag.position.y = .62 + Math.sin(t*2.1)*0.03 + Math.sin(show*Math.PI)*0.35;
+  // laptop: appears 20.4, flies to bag, bumps, falls back (doesn't fit)
+  lap.visible = t>20.35 && t<25.1;
+  if(lap.visible){ const a=back(lin(t,20.35,20.8)); const fly=eio(lin(t,21.0,21.9)); const bump=lin(t,21.9,22.4);
+    const hx=.05, hy=1.0, bx=.95, by=1.35;
+    let x=mix(hx,bx-.1,fly), y=mix(hy,by+.35,fly)+Math.sin(fly*Math.PI)*.5, z=.55;
+    if(bump>0){ x=mix(bx-.1,hx+.25,eo(bump)); y=by+.35+Math.sin(bump*Math.PI)*.25 - bump*.25; }
+    lap.position.set(x,y,z); lap.scale.setScalar(Math.max(.001,a)*.62); lap.rotation.set(.35+Math.sin(t*3)*.05, .5 - bump*1.2, (bump>0? Math.sin(bump*12)*.25*(1-bump):0));
+  }
+  // book lands at the end
+  book.visible=t>27.75;
+  if(book.visible){ const k=lin(t,27.75,28.45); const yy=mix(5.5,1.45,eo(k)) + (k>=1? Math.sin((t-28.45)*2.2)*.04:0); book.position.set(.95,yy+ (k<1?0:Math.max(0,.18*Math.sin(Math.min(1,(t-28.45)/0.35)*Math.PI))) ,.25); book.rotation.set(-.08, -.35+ (1-eo(k))*2.6 + Math.sin(t*.9)*.05, .04); }
+  ped.visible=true;
+  // camera: slow dolly + beats
+  let cz=8.4-0.9*eio(lin(t,0,6.6)), cy=1.7, tx=.3, ty=1.5, ox=0;
+  const push1=eio(lin(t,6.7,7.4))-eio(lin(t,9.6,10.3)); cz-=push1*.9;                 // FIX 10 push in
+  const bagF=eio(lin(t,10.1,10.9))-eio(lin(t,12.4,13.2)); tx=mix(tx,.95,bagF*.8); ty=mix(ty,1.05,bagF); cz-=bagF*1.4; // bag close-up
+  const wide=eio(lin(t,25.0,26.0)); cz=mix(cz,8.6,wide); cy=mix(cy,1.6,wide); ty=mix(ty,2.05,wide);   // ending wider
+  ox=Math.sin(t*.25)*.55;
+  cam.position.set(ox,cy,cz); cam.lookAt(tx,ty,0);
+  // hero pose
+  const p={armL:.25,armR:-.25,eyes:'dot',mouth:'smile',bob:Math.sin(t*4)*4,step:0,lean:0};
+  if(t<3.35){p.mouth='flat'; p.eyes='flat'; p.armL=.2; p.armR=-.2;}                           // bored grey
+  else if(t<6.6){p.eyes='wide'; p.mouth='wavy'; p.brow=1; p.armR=-2.5+Math.sin(t*9)*.15; p.armL=.15;} // scratches head
+  else if(t<10.1){p.eyes='dot'; p.mouth='o'; p.armR=-1.2; p.armL=.3;}
+  else if(t<12.9){p.eyes='happy'; p.mouth='grin'; p.armR=-1.9; p.armL=1.9; p.blush=1;}        // presents
+  else if(t<17.9){p.eyes='flat'; p.mouth='flat'; p.brow=.5; p.armL=.1; p.armR=-.1; p.lean=Math.sin(t*1.5)*.02;} // reads vague copy
+  else if(t<20.4){p.eyes='dot'; p.mouth='o'; p.armR=-2.7; p.armL=.2;}                         // raises hand: question
+  else if(t<22.0){p.eyes='dot'; p.mouth='smile'; p.armR=-1.4; p.armL=1.4;}                     // holds laptop
+  else if(t<25.1){p.eyes='wide'; p.mouth='wavy'; p.brow=1; p.armR=-.9+Math.sin(t*6)*.2; p.armL=.9-Math.sin(t*6)*.2;} // shrug
+  else if(t<27.7){p.eyes='dot'; p.mouth='o'; p.armR=-2.6+Math.sin(t*8)*.1; p.armL=2.6-Math.sin(t*8)*.1;}
+  else {p.eyes='happy'; p.mouth='grin'; p.blush=1; p.armR=-2.8; p.armL=.3; p.bob=Math.sin(t*6)*8;}
+  drawHero(p);
+  hero.lookAt(cam.position.x,hero.position.y,cam.position.z);
+  R.render(scene,cam);
+
+  // ---------- overlays ----------
+  // product page card: 0..12.9 shows vague words; 12.96..25 before copy; ring+stamp 22.8+
+  const pIn=back(lin(t,0,.35)), pOut=eo(lin(t,24.9,25.3));
+  set(page, pIn*(1-pOut), `translateY(${(1-pIn)*-40 - pOut*60}px) scale(${mix(.94,1,pIn)})`);
+  let txt=''; const w3=[[0,'Premium. '],[1,'Stylish. '],[2,'Versatile...']]; w3.forEach(([i,s])=>{txt+=typed(t,T(i),W[i][2],s);});
+  if(t>=12.9){ plab.textContent='BEFORE'; txt=typed(t,13.92,17.4,'Premium everyday backpack, crafted for modern life.'); } else plab.textContent='PRODUCT PAGE';
+  ptxt.textContent=txt; caret.style.opacity=(Math.floor(t*2.4)%2===0)?1:0;
+  ringp.style.strokeDashoffset=RL*(1-eio(lin(t,22.85,23.55)));
+  const st=lin(t,23.45,23.75); stamp.style.opacity=st>0?1:0; stamp.style.transform=`rotate(-7deg) scale(${mix(2.2,1,eo(st))})`;
+  // dim page during bag showcase
+  const dimP=cl(1-eo(lin(t,10.1,10.4))+eo(lin(t,12.6,12.9))); page.style.opacity=pIn*(1-pOut)*dimP;
+  // support bubble
+  const bi=back(lin(t,18.0,18.45)), bo=eo(lin(t,22.75,23.05))+eo(lin(t,24.9,25.2));
+  set(bub, bi*Math.max(0,1-bo), `translateY(${(1-bi)*40}px) scale(${mix(.8,1,bi)})`);
+  btxt.textContent = t<20.45? '…' : typed(t,20.48,22.4,'Will my 16-inch laptop fit?');
+  // REC frame for FIX 10
+  const ri=eo(lin(t,6.65,6.95)), ro=eo(lin(t,9.8,10.1)); set(rec, ri*(1-ro), `scale(${mix(1.12,1,ri)})`);
+  rec.querySelector('.rd').style.opacity=(Math.floor(t*2)%2===0)?1:.25;
+  // honesty chip
+  const ci=back(lin(t,10.6,11.0)), co=eo(lin(t,12.7,13.0)); set(chip, ci*(1-co), `scale(${Math.max(0,ci)})`);
+  chip.style.left='500px'; chip.style.top='820px';
+  // question marks (3.4 - 6.6)
+  ['q1','q2','q3'].forEach((id,i)=>{const el=$(id); const a=back(lin(t,3.5+i*.25,3.85+i*.25)), o=eo(lin(t,6.3,6.6)); el.style.left=(250+i*95)+'px'; el.style.top=(560-i*40+Math.sin(t*5+i)*10)+'px'; set(el,a*(1-o),`rotate(${(i-1)*14}deg) scale(${Math.max(0,a)})`);});
+  // 12 cards
+  const gIn=lin(t,25.15,25.9), gOut=eo(lin(t,27.6,28.0)); grid.style.opacity=t<25.1?0:1-gOut; grid.style.transform=`translateY(${-gOut*80}px) scale(${mix(1,.85,gOut)})`;
+  cards.forEach((c,i)=>{const a=back(lin(t,25.15+i*.05,25.5+i*.05)); c.style.transform=`scale(${Math.max(0,a)}) rotate(${(1-Math.min(1,a))*-20}deg)`; const f=eo(lin(t,26.5+i*.06,26.75+i*.06)); c.querySelector('.ok').style.opacity=f; c.querySelector('.ok').style.transform=`scale(${mix(.5,1,f)})`;});
+  // link pill
+  const pl=back(lin(t,28.5,28.9)); set(pill, t<28.5?0:1, `scale(${Math.max(0,pl)})`);
+  captions(t);
+  return true;
+};
+await document.fonts.ready;
+window.renderAt(0);
+window.READY=true;
+</script></body></html>

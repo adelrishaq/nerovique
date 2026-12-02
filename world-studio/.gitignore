@@ -1,0 +1,6 @@
+node_modules/
+frames/
+snap/
+renders/
+*.jpg
+vo_full.wav
