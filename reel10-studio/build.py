@@ -13,7 +13,7 @@ DISP = {44: "16-inch", 59: "33", 67: "35.", 69: "820", 70: "", 71: "", 72: "", 8
         84: "34.", 100: "25", 106: "20%", 107: "", 127: "12", 129: "12"}
 PH = [(0,0,0),(1,1,1),(2,2,2),(3,11,6),(12,13,13),(14,20,16),(21,27,24),(28,31,28),(32,35,34),
       (36,41,38),(42,46,44),(47,51,49),(52,56,52),(57,64,59),(65,67,67),(68,73,69),(74,77,76),
-      (78,84,84),(85,91,88),(92,95,95),(96,101,100),(102,110,106),(111,115,114),(116,120,119),
+      (78,81,80),(82,84,84),(85,87,86),(88,91,88),(92,95,95),(96,101,100),(102,110,106),(111,115,114),(116,120,119),
       (121,126,125),(127,128,127),(129,130,129),(131,137,135)]
 
 # scenes: 0 adjectives | 1 fix 10 | 2 the page (before -> after -> stock card) | 3 scanning | 4 buy button | 5 end
@@ -37,7 +37,7 @@ for i in range(150):
 
 # ---------------- captions ----------------
 cap_html, keys = [], []
-HANDLES = '<u class="h tl"></u><u class="h tr"></u><u class="h bl"></u><u class="h br"></u>'
+HANDLES = '<i class="sh"></i>'
 for n, (a, b, k) in enumerate(PH):
     start = round(max(0, T(a) - 0.06), 3)
     stop = round(T(PH[n + 1][0]) - 0.06, 3) if n + 1 < len(PH) else END
@@ -53,7 +53,8 @@ for n, (a, b, k) in enumerate(PH):
             spans.append(f'<span class="cw" id="w{i}">{txt}</span>')
         fromTo(f"#w{i}", {"opacity": 0, "filter": "blur(6px)"}, {"opacity": 1, "filter": "blur(0px)", "duration": 0.14, "ease": "power2.out"}, max(start, T(i) - 0.03))
         if i == k:
-            fromTo(f"#w{i} .sel", {"opacity": 0, "scale": 1.12}, {"opacity": 1, "scale": 1, "duration": 0.18, "ease": "expo.out"}, T(i) + 0.02)
+            fromTo(f"#w{i} .sel", {"opacity": 0, "scale": 0.85}, {"opacity": 1, "scale": 1, "duration": 0.22, "ease": "back.out(2)"}, T(i) + 0.02)
+            fromTo(f"#w{i} .sh", {"xPercent": -120}, {"xPercent": 320, "duration": 0.6, "ease": "power2.inOut"}, T(i) + 0.08)
     cap_html.append(f'<div class="cap clip" id="p{n}" data-start="{start}" data-duration="{round(stop-start,3)}" data-track-index="5">{" ".join(spans)}</div>')
 
 # ---------------- scene helper ----------------
@@ -207,9 +208,9 @@ s2 = f'''
     <div class="cb" id="cb2"><em>•</em> 820&nbsp;g empty <i class="ok">✓</i></div>
     <div class="cb" id="cb3"><em>•</em> Not for 16″ laptops wider than 34&nbsp;cm in a case <i class="ok">✓</i></div>
   </div>
-  <div class="selbox" id="selB" style="left:18px;top:300px;width:384px;height:96px;border-color:#ff6a55;border-style:dashed">{HANDLES}</div>
-  <div class="selbox" id="selH" style="left:18px;top:298px;width:384px;height:78px">{HANDLES}</div>
-  <div class="selbox" id="sel3" style="left:18px;top:500px;width:384px;height:72px;border-color:#8fe3b8">{HANDLES}</div>
+  <div class="selbox red" id="selB">{HANDLES}</div>
+  <div class="selbox" id="selH">{HANDLES}</div>
+  <div class="selbox mint" id="sel3">{HANDLES}</div>
 </div>
 <div class="sticker" id="noans" style="left:520px;top:960px">NO ANSWER</div>
 {LAPTOP.format(id="lap", x=620, y=640, w=170, h=116)}
@@ -229,6 +230,7 @@ fromTo("#lap", {"opacity": 0, "x": 260, "rotation": 12}, {"opacity": 1, "x": 0, 
 fromTo("#lapq", {"opacity": 0, "y": 10}, {"opacity": 1, "y": 0, "duration": 0.3}, T(44))
 to("#lap", {"y": -10, "rotation": 4, "duration": 1.0, "ease": "sine.inOut", "yoyo": True, "repeat": 1}, T(45))
 # never answers
+fromTo("#selB .sh", {"xPercent": -120}, {"xPercent": 320, "duration": 0.7, "ease": "power2.inOut"}, T(47) + 0.1)
 fromTo("#selB", {"opacity": 0, "scale": 1.12}, {"opacity": 1, "scale": 1, "duration": 0.25, "ease": "expo.out"}, T(47))
 fromTo("#noans", {"opacity": 0, "scale": 2.2, "rotation": -14}, {"opacity": 1, "scale": 1, "rotation": -6, "duration": 0.35, "ease": "back.out(1.6)"}, T(49))
 # after
@@ -236,6 +238,7 @@ to("#selB,#noans,#lap,#lapq", {"opacity": 0, "duration": 0.25}, T(52) - 0.1)
 to("#before", {"opacity": 0, "y": -10, "filter": "blur(6px)", "duration": 0.3}, T(52) - 0.1)
 set_("#after", {"opacity": 1}, T(52))
 fromTo("#chead", {"opacity": 0, "y": 14}, {"opacity": 1, "y": 0, "duration": 0.4, "ease": "power2.out"}, T(53))
+fromTo("#selH .sh", {"xPercent": -120}, {"xPercent": 320, "duration": 0.7, "ease": "power2.inOut"}, T(56) + 0.1)
 fromTo("#selH", {"opacity": 0, "scale": 1.1}, {"opacity": 1, "scale": 1, "duration": 0.25, "ease": "expo.out"}, T(56))
 to("#selH", {"opacity": 0, "duration": 0.2}, T(65) - 0.1)
 set_("#cb1,#cb2,#cb3", {"opacity": 0}, SC[2])
@@ -244,6 +247,7 @@ fromTo("#dim", {"opacity": 0, "scaleX": 0}, {"opacity": 1, "scaleX": 1, "duratio
 fromTo("#cb2", {"opacity": 0, "x": -20}, {"opacity": 1, "x": 0, "duration": 0.3}, T(68))
 pop("#wtag", T(69))
 fromTo("#cb3", {"opacity": 0, "x": -20}, {"opacity": 1, "x": 0, "duration": 0.3}, T(76) + 0.1)
+fromTo("#sel3 .sh", {"xPercent": -120}, {"xPercent": 320, "duration": 0.7, "ease": "power2.inOut"}, T(76) + 0.1)
 fromTo("#sel3", {"opacity": 0, "scale": 1.1}, {"opacity": 1, "scale": 1, "duration": 0.25, "ease": "expo.out"}, T(76))
 to("#sel3", {"opacity": 0, "duration": 0.2}, T(85) - 0.1)
 # stock card checks
@@ -287,7 +291,7 @@ s4 = f'''
   <div class="qa" id="qa"><span class="mono">FITS A 16″ LAPTOP?</span>Not if it's wider than 34&nbsp;cm in a case.</div>
   <div class="pbtn" id="pbtn">ADD TO CART</div>
 </div></div>
-<div class="selbox" id="selF" style="left:362px;top:698px;width:356px;height:44px">{HANDLES}</div>
+<div class="selbox" id="selF">{HANDLES}</div>
 {label("l4a", 350, 720, "FACTS", "l", 24)}
 {label("l4b", 350, 950, "TOP Q", "l", 24, "#ffc94a")}
 '''
@@ -295,6 +299,7 @@ scene(4, s4)
 fromTo("#ph4", {"y": 300, "rotationX": 25}, {"y": 0, "rotationX": 8, "duration": 0.9, "ease": "expo.out"}, SC[4])
 to("#ph4", {"rotationX": 0, "duration": 1.6, "ease": "power1.inOut"}, SC[4] + 0.9)
 set_("#selF", {"opacity": 0}, SC[4])
+fromTo("#selF .sh", {"xPercent": -120}, {"xPercent": 320, "duration": 0.7, "ease": "power2.inOut"}, T(114) + 0.1)
 fromTo("#selF", {"opacity": 0, "scale": 1.12}, {"opacity": 1, "scale": 1, "duration": 0.25, "ease": "expo.out"}, T(114))
 show_label("l4a", T(114) + 0.05)
 fromTo("#qa", {"opacity": 0, "y": 16}, {"opacity": 1, "y": 0, "duration": 0.35, "ease": "power2.out"}, T(116) - 0.3)
@@ -396,6 +401,16 @@ html = f'''<!doctype html>
 </div>
 <script>
       const tl = gsap.timeline({{ paused: true }});
+      function fitBox(boxId, targetId, padX, padY) {{
+        const b = document.getElementById(boxId), t = document.getElementById(targetId), host = b.offsetParent;
+        let el = t, x = 0, y = 0;
+        while (el && el !== host) {{ x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; }}
+        b.style.left = (x - padX) + "px"; b.style.top = (y - padY) + "px";
+        b.style.width = (t.offsetWidth + 2 * padX) + "px"; b.style.height = (t.offsetHeight + 2 * padY) + "px";
+      }}
+      function fitAll() {{ fitBox("selB", "before", 10, 8); fitBox("selH", "chead", 10, 6); fitBox("sel3", "cb3", 10, 4); fitBox("selF", "chips", 10, 6); }}
+      fitAll(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+
 {chr(10).join(js)}
       window.__timelines = window.__timelines || {{}};
       window.__timelines["main"] = tl;

@@ -20,13 +20,22 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #050c0
 .cam { position: absolute; inset: 0; transform-origin: 540px 900px; perspective: 1400px; }
 
 /* captions: grey words, key word white inside a copper selection box */
-.cap { position: absolute; left: 160px; right: 200px; top: 380px; text-align: center; font-size: 66px; font-weight: 400; color: #7f8c86; letter-spacing: -0.01em; line-height: 1.25; z-index: 50; }
+.cap { position: absolute; left: 160px; right: 200px; top: 316px; text-align: center; font-size: 66px; font-weight: 500; color: #b4c0ba; letter-spacing: -0.01em; line-height: 1.25; z-index: 50; text-shadow: 0 2px 14px rgba(0,0,0,.55); }
 .cw { display: inline-block; margin: 0 0.1em; position: relative; }
-.cw.key { color: #ffffff; font-weight: 700; padding: 0 0.12em; }
-.sel { position: absolute; inset: -4px -6px; border: 3px solid #c9733d; border-radius: 2px; }
-.h { position: absolute; width: 14px; height: 14px; background: #f1ebdf; border: 3px solid #c9733d; }
-.tl { left: -9px; top: -9px; } .tr { right: -9px; top: -9px; } .bl { left: -9px; bottom: -9px; } .br { right: -9px; bottom: -9px; }
-.selbox { position: absolute; border: 3px solid #c9733d; border-radius: 4px; }
+.cw.key { color: #ffffff; font-weight: 800; padding: 0 0.16em; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+/* soft glass highlight: copper-to-amber tint, thin warm edge, glow, a light sweep on entry */
+.sel { position: absolute; inset: -2px -4px; z-index: -1; border-radius: 16px; overflow: hidden;
+  background: linear-gradient(135deg, rgba(214,122,62,.55), rgba(255,190,90,.30));
+  border: 1.5px solid rgba(255,206,150,.75);
+  box-shadow: 0 0 26px rgba(214,122,62,.45), 0 8px 22px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25); }
+.sh { position: absolute; top: -20%; bottom: -20%; width: 40%; left: 0;
+  background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.45), rgba(255,255,255,0)); }
+.selbox { position: absolute; border-radius: 18px; overflow: hidden;
+  background: linear-gradient(135deg, rgba(214,122,62,.14), rgba(255,190,90,.08));
+  border: 2px solid rgba(214,122,62,.9);
+  box-shadow: 0 0 0 5px rgba(214,122,62,.14), 0 0 26px rgba(214,122,62,.35); }
+.selbox.red { background: rgba(255,90,68,.08); border-color: rgba(255,90,68,.9); box-shadow: 0 0 0 5px rgba(255,90,68,.12), 0 0 24px rgba(255,90,68,.3); }
+.selbox.mint { background: rgba(31,138,94,.10); border-color: rgba(31,138,94,.95); box-shadow: 0 0 0 5px rgba(143,227,184,.25), 0 0 24px rgba(143,227,184,.35); }
 
 /* labels */
 .lab { position: absolute; display: flex; align-items: center; gap: 10px; white-space: nowrap; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 28px; letter-spacing: 0.2em; }
