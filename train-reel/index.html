@@ -1,0 +1,218 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Nerovique train reel</title>
+<style>
+@font-face{font-family:Cap;src:url(assets/InterDisplay-Black.otf)}
+@font-face{font-family:UI;src:url(assets/Inter-SemiBold.otf)}
+@font-face{font-family:UIB;src:url(assets/Inter-Bold.otf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#ece8e1}
+canvas{position:absolute;left:0;top:0}
+.ov{position:absolute;will-change:transform,opacity}
+#cap{position:absolute;left:60px;width:960px;top:1180px;text-align:center;font-family:Cap;font-size:96px;line-height:1.04;color:#fff;
+ -webkit-text-stroke:16px #14120f;paint-order:stroke fill;letter-spacing:-1px}
+#cap .w{display:inline-block;margin:0 11px;transform-origin:50% 70%}
+#cap .k{color:#ffc94a}
+#prompt{left:60px;top:150px;width:960px;background:#17191c;border-radius:22px;box-shadow:0 16px 40px rgba(20,15,10,.32);color:#eef0f2;font-family:UI;overflow:hidden}
+#prompt .bar{height:58px;display:flex;align-items:center;gap:12px;padding:0 26px;border-bottom:2px solid #2a2d31;font-size:25px;color:#8c939b;letter-spacing:.5px}
+#prompt .bar b{color:#c9733d;font-family:UIB}
+#prompt .body{padding:22px 30px 26px;font-family:UIB;font-size:44px;line-height:1.22;min-height:54px}
+#prompt .gt{color:#c9733d;margin-right:14px}
+#caret{display:inline-block;width:20px;height:46px;background:#eef0f2;vertical-align:-7px;margin-left:6px}
+#rec{left:56px;top:110px;width:968px;height:1640px}
+#rec i{position:absolute;width:110px;height:110px;border:0 solid rgba(255,255,255,.96)}
+#rec .a{left:0;top:0;border-left-width:8px;border-top-width:8px}
+#rec .b{right:0;top:0;border-right-width:8px;border-top-width:8px}
+#rec .c{left:0;bottom:0;border-left-width:8px;border-bottom-width:8px}
+#rec .d{right:0;bottom:0;border-right-width:8px;border-bottom-width:8px}
+#rec .lbl{position:absolute;left:44px;top:40px;font-family:UIB;font-size:34px;color:#fff;letter-spacing:3px;display:flex;align-items:center;gap:14px;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+#rec .rd{width:24px;height:24px;border-radius:50%;background:#e2402f}
+#circ{left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.chip{font-family:UIB;font-size:32px;color:#eef0f2;background:rgba(23,25,28,.94);padding:14px 24px;border-radius:14px;white-space:nowrap;display:flex;align-items:center;gap:14px;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.chip .bar2{width:120px;height:8px;border-radius:4px;background:#3a3f45;overflow:hidden}
+.chip .bar2 i{display:block;height:100%;width:0;background:#ffc94a}
+.ok{color:#8fe3b8}
+.qc{position:absolute;margin-left:0;font-family:UIB;font-size:29px;color:#eef0f2;background:#17191c;padding:16px 22px;border-radius:14px;white-space:nowrap;box-shadow:0 10px 24px rgba(20,15,10,.28)}
+.qc .gt{color:#c9733d;margin-right:10px}
+.qc .ck{display:inline-block;margin-left:12px;color:#8fe3b8;font-family:Cap}
+#book{left:330px;top:215px;width:420px;height:563px;border-radius:10px;box-shadow:0 26px 60px rgba(30,20,10,.45);background:url(assets/cover.png) center/cover}
+#pill{left:300px;top:835px;width:480px;height:100px;border-radius:999px;background:#c9733d;color:#fff;font-family:Cap;font-size:54px;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(120,60,20,.35);letter-spacing:1px}
+#flash{left:0;top:0;width:1080px;height:1920px;background:#fff}
+</style></head>
+<body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<canvas id="hero" width="1080" height="1920"></canvas>
+<svg id="circ" class="ov" viewBox="0 0 1080 1920"><path id="c1" fill="none" stroke="#e2402f" stroke-width="11" stroke-linecap="round"/><path id="c2" fill="none" stroke="#e2402f" stroke-width="11" stroke-linecap="round"/></svg>
+<div id="chipA" class="ov chip"><span id="chipAt">fixing</span><span class="bar2"><i id="chipAb"></i></span></div>
+<div id="chipB" class="ov chip"><span id="chipBt">fixing</span><span class="bar2"><i id="chipBb"></i></span></div>
+<div id="qs"></div>
+<div id="book" class="ov"></div>
+<div id="pill" class="ov">LINK IN BIO</div>
+<div id="rec" class="ov"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><div class="lbl"><span class="rd"></span>CUT</div></div>
+<div id="prompt" class="ov"><div class="bar"><b>nerovique</b><span>· one sentence</span></div><div class="body"><span class="gt">&gt;</span><span id="ptxt"></span><span id="caret"></span></div></div>
+<div id="cap"></div>
+<div id="flash" class="ov"></div>
+<script>
+const $=id=>document.getElementById(id);
+const lin=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+const mix=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const set=(el,o,tf)=>{el.style.opacity=o; if(tf!==undefined) el.style.transform=tf;};
+
+// ---- voice timings (new James take) + tail from the v10 take (shifted) ----
+const W=[["Give",0,0.16],["me",0.24,0.32],["one",0.48,0.72],["sentence.",0.8,1.64],["A",1.92,2],["shopper",2.08,2.48],["racing",2.56,2.96],["a",3,3.04],["steam",3.12,3.36],["train",3.44,3.76],["across",3.84,4.08],["a",4.16,4.24],["frozen",4.32,4.72],["lake",4.8,5.04],["at",5.12,5.2],["sunset.",5.36,5.92],["Cut!",6.24,6.64],["Strip",7.12,7.36],["it",7.4,7.44],["back,",7.52,8],["and",8.12,8.24],["every",8.32,8.56],["store",8.64,8.96],["is",9.04,9.12],["the",9.2,9.36],["same",9.44,9.68],["race.",9.76,10.36],["Surprise",10.64,11.04],["costs",11.12,11.4],["at",11.44,11.52],["checkout?",11.6,12.2],["Circle",12.4,12.72],["it.",12.8,13.28],["Too",13.32,13.36],["many",13.44,13.6],["steps?",13.68,14.48],["Circle",14.64,14.8],["it.",14.88,15.28]];
+const TAIL0=15.75, TAILSRC=25.2;   // tail audio = v10 vo.wav from 25.2 s placed at TAIL0
+[["Twelve",25.28,25.52],["questions.",25.68,26.4],["Twelve",26.56,26.8],["fixes.",26.96,27.64],["The",27.84,27.92],["playbook's",28.0,28.48],["in",28.56,28.64],["the",28.68,28.72],["link",28.8,28.96],["in",29.04,29.12],["bio.",29.32,29.84]].forEach(w=>W.push([w[0],w[1]-TAILSRC+TAIL0,w[2]-TAILSRC+TAIL0]));
+const T=i=>W[i][1];
+const END=21.4;
+// caption phrases [first,last,key]
+const PH=[[0,3,3],[16,16,16],[17,19,19],[20,26,26],[27,30,27],[31,32,31],[33,35,35],[36,37,36],[38,39,39],[40,41,41],[42,44,43],[45,48,47]];
+
+// ---- plates ----
+const LOOKS={sunset:[1,500],clay:[195,325],storm:[305,400],bullet:[440,500]};
+const cache={};
+function plate(look,t){ const f=Math.min(LOOKS[look][1],Math.max(LOOKS[look][0],Math.round(t*30)+1)); const k=look+f;
+  if(!cache[k]){ const im=new Image(); im.src=`plates/${look}/f_${String(f).padStart(4,'0')}.png`; cache[k]=im.decode().then(()=>im).catch(()=>{const j=new Image(); j.src=`plates/${look}/test.png`; return j.decode().then(()=>j).catch(()=>null);});} return cache[k]; }
+function prune(t){ for(const k in cache){ const f=+k.replace(/\D+/,''); if(Math.abs(f-(t*30+1))>8) delete cache[k]; } }
+
+const bg=$('bg').getContext('2d'), hc=$('hero').getContext('2d');
+const off=document.createElement('canvas'); off.width=1080; off.height=1920; const oc=off.getContext('2d');
+// deterministic block order for the pixel swap
+const BS=72, blocks=[]; let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647; return seed/2147483647;};
+for(let y=0;y<1920;y+=BS) for(let x=0;x<1080;x+=BS) blocks.push([x,y,rnd()*0.75 + (1-y/1920)*0.25]);
+
+// ---- hero (our mascot: white round head, copper beanie, green coat) ----
+const INK='#14120f';
+function drawHero(g,p){
+  g.save(); g.lineCap='round'; g.lineJoin='round';
+  const s=p.step||0;
+  // back leg/front leg with a running swing
+  g.strokeStyle=INK; g.lineWidth=16;
+  [[-30,s],[30,-s]].forEach(([x,o])=>{ const kx=x+o*70, ky=-70-Math.max(0,-o)*60, mx=x+o*30, my=-210+Math.abs(o)*20;
+    g.beginPath(); g.moveTo(x,-330); g.quadraticCurveTo(mx,my,kx,ky); g.stroke();
+    g.fillStyle='#6b4a33'; g.beginPath(); g.ellipse(kx+12,ky+16,40,26,o*0.4,0,Math.PI*2); g.fill(); g.lineWidth=8; g.stroke(); g.lineWidth=16;});
+  g.fillStyle='#1d5a43'; g.strokeStyle=INK; g.lineWidth=9;
+  g.beginPath(); g.moveTo(-92,-610); g.quadraticCurveTo(0,-650,92,-610); g.lineTo(120,-320); g.quadraticCurveTo(0,-290,-120,-320); g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle='rgba(255,255,255,.18)'; g.lineWidth=6; g.beginPath(); g.moveTo(0,-600); g.lineTo(0,-310); g.stroke();
+  g.fillStyle='#c9733d'; [-540,-470,-400].forEach(y=>{g.beginPath(); g.arc(18,y,9,0,7); g.fill();});
+  const arm=(sx,ang)=>{g.save(); g.translate(sx,-585); g.rotate(ang); g.strokeStyle=INK; g.lineWidth=40; g.beginPath(); g.moveTo(0,0); g.lineTo(0,200); g.stroke();
+     g.strokeStyle='#1d5a43'; g.lineWidth=26; g.beginPath(); g.moveTo(0,0); g.lineTo(0,196); g.stroke();
+     g.fillStyle='#fbfaf6'; g.strokeStyle=INK; g.lineWidth=8; g.beginPath(); g.arc(0,222,30,0,7); g.fill(); g.stroke(); g.restore();};
+  arm(-88,p.armL??0.25); arm(88,p.armR??-0.25);
+  // scarf with a trailing end when running
+  g.fillStyle='#c9733d'; g.strokeStyle=INK; g.lineWidth=8;
+  if(p.run){ g.beginPath(); g.moveTo(60,-625); g.quadraticCurveTo(170,-640+Math.sin(p.ph*2)*20,250,-600+Math.sin(p.ph*2+1)*30); g.lineTo(240,-560+Math.sin(p.ph*2+1)*30); g.quadraticCurveTo(160,-600,60,-595); g.closePath(); g.fill(); g.stroke(); }
+  g.beginPath(); g.ellipse(0,-616,92,30,0,0,7); g.fill(); g.stroke();
+  g.fillStyle='#fbfaf6'; g.lineWidth=9; g.beginPath(); g.arc(0,-760,112,0,7); g.fill(); g.stroke();
+  g.fillStyle='#c9733d'; g.beginPath(); g.moveTo(-112,-770); g.bezierCurveTo(-112,-905,112,-905,112,-770); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle='#a95c2f'; g.beginPath(); g.roundRect(-122,-800,244,46,20); g.fill(); g.stroke();
+  g.fillStyle='#f1ebdf'; g.beginPath(); g.arc(0,-892,26,0,7); g.fill(); g.stroke();
+  g.strokeStyle=INK; g.fillStyle=INK; g.lineWidth=10;
+  const e=p.eyes||'dot', ey=-722, ex=p.look||0;
+  if(e==='dot'){[-40,40].forEach(x=>{g.beginPath(); g.ellipse(x+ex,ey,10,14,0,0,7); g.fill();});}
+  if(e==='happy'){[-40,40].forEach(x=>{g.beginPath(); g.arc(x+ex,ey+8,18,Math.PI*1.1,Math.PI*1.9); g.stroke();});}
+  if(e==='flat'){[-40,40].forEach(x=>{g.beginPath(); g.moveTo(x-18+ex,ey); g.lineTo(x+18+ex,ey); g.stroke();});}
+  if(e==='fierce'){[-40,40].forEach((x,i)=>{g.beginPath(); g.ellipse(x+ex,ey+4,10,12,0,0,7); g.fill(); g.lineWidth=8; g.beginPath(); g.moveTo(x-22+ex,ey-26+(i?-8:8)); g.lineTo(x+22+ex,ey-26+(i?8:-8)); g.stroke();});}
+  const m=p.mouth||'smile', my=-680; g.lineWidth=9;
+  if(m==='smile'){g.beginPath(); g.arc(ex,my-12,24,.2*Math.PI,.8*Math.PI); g.stroke();}
+  if(m==='grin'){g.fillStyle='#7a2b20'; g.beginPath(); g.arc(ex,my-14,30,0,Math.PI); g.closePath(); g.fill(); g.stroke();}
+  if(m==='flat'){g.beginPath(); g.moveTo(-18+ex,my); g.lineTo(18+ex,my); g.stroke();}
+  if(m==='o'){g.beginPath(); g.ellipse(ex,my,13,17,0,0,7); g.stroke();}
+  if(p.blush){g.fillStyle='rgba(217,67,47,.28)'; [-70,70].forEach(x=>{g.beginPath(); g.ellipse(x+ex,-700,20,11,0,0,7); g.fill();});}
+  g.restore();
+}
+
+// ---- DOM ----
+const cap=$('cap'), ptxt=$('ptxt'), caret=$('caret'), prompt=$('prompt'), rec=$('rec'), flash=$('flash'), book=$('book'), pill=$('pill');
+const c1=$('c1'), c2=$('c2');
+function ellPath(cx,cy,rx,ry,rot){ let d=''; for(let i=0;i<=72;i++){ const a=-Math.PI*0.9+i/72*Math.PI*2.18; const r=1+0.04*Math.sin(i*0.5); const x=cx+Math.cos(a)*rx*r, y=cy+Math.sin(a)*ry*r + i*0.35; d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);} return d; }
+c1.setAttribute('d',ellPath(560,420,330,120)); c2.setAttribute('d',ellPath(540,800,500,300));
+const L1=c1.getTotalLength(), L2=c2.getTotalLength(); c1.style.strokeDasharray=L1; c2.style.strokeDasharray=L2;
+const chipA=$('chipA'), chipB=$('chipB');
+chipA.style.left='600px'; chipA.style.top='560px'; chipB.style.left='560px'; chipB.style.top='1110px';
+const QS=['Where does the sale break?','Which belong on the shortlist?','Will this fit me?','What can I inspect on a screen?','Why trust this seller?','What will this basket cost?','Can I reorder on my phone?','Why stop at checkout?','Did the change help?','What is this, and why this price?','Can one order grow?','Which checks come first?'];
+const qEls=QS.map((q,i)=>{const d=document.createElement('div'); d.className='qc ov'; d.innerHTML=`<span class="gt">&gt;</span>${q}<span class="ck">✓</span>`; $('qs').appendChild(d); return d;});
+const QPOS=QS.map((q,i)=>[540+(i%2?60:-60), 120+i*68]);
+const PROMPT='A shopper racing a steam train across a frozen lake at sunset';
+const PW=PROMPT.split(' ');
+
+let lastPh=-2;
+function captions(t){
+  let k=-1; for(let i=0;i<PH.length;i++){ if(t>=T(PH[i][0])-0.04) k=i; }
+  if(k>=0){ const nx=k+1<PH.length?T(PH[k+1][0])-0.04:END; const lastEnd=W[PH[k][1]][2]; if(t>Math.min(nx, lastEnd+0.7)) k=-1; }
+  if(k!==lastPh){ cap.innerHTML = k<0?'' : W.slice(PH[k][0],PH[k][1]+1).map((w,j)=>`<span class="w${PH[k][0]+j===PH[k][2]?' k':''}">${w[0]}</span>`).join(''); lastPh=k; }
+  if(k<0) return;
+  const spans=cap.children; for(let j=0;j<spans.length;j++){ const wi=PH[k][0]+j; const a=lin(t,T(wi)-0.05,T(wi)+0.1); spans[j].style.opacity=a>0?1:0; spans[j].style.transform=`scale(${mix(.6,1,back(a))}) translateY(${(1-eo(a))*18}px)`; }
+}
+
+window.renderAt=async function(t){
+  prune(t);
+  // ---------- background ----------
+  const SETA=1-lin(t,2.3,2.6), TAILA=lin(t,15.55,15.75);
+  let look='sunset';
+  if(t>=6.42&&t<10.42) look='clay'; else if(t>=10.42&&t<13.25) look='storm'; else if(t>=15.15) look='bullet';
+  bg.fillStyle='#ece8e1'; bg.fillRect(0,0,1080,1920);
+  if(SETA<1 && TAILA<1){
+    const A=await plate(look,t); if(A) bg.drawImage(A,0,0,1080,1920);
+    if(t>12.9 && t<13.25){ const B=await plate('sunset',t); const k=eio(lin(t,12.92,13.22)); if(B){ bg.globalAlpha=k; bg.drawImage(B,0,0,1080,1920); bg.globalAlpha=1; } }
+    if(t>14.95 && t<15.15+0.25){ // pixel dissolve steam -> bullet
+      const B=await plate('bullet',Math.max(t,14.67)), S=await plate('sunset',t); const k=lin(t,14.98,15.4);
+      if(S) bg.drawImage(S,0,0,1080,1920);
+      if(B){ for(const [x,y,r] of blocks){ if(r<k){ bg.drawImage(B,x,y,BS,BS,x,y,BS,BS); } else if(r<k+0.08){ bg.fillStyle='rgba(255,255,255,.85)'; bg.fillRect(x,y,BS,BS);} } }
+    }
+    if(SETA>0){ bg.globalAlpha=SETA; bg.fillStyle='#ece8e1'; bg.fillRect(0,0,1080,1920); bg.globalAlpha=1; }
+    if(TAILA>0){ bg.globalAlpha=TAILA; bg.fillStyle='#ece8e1'; bg.fillRect(0,0,1080,1920); bg.globalAlpha=1; }
+  }
+  // ---------- hero ----------
+  hc.clearRect(0,0,1080,1920);
+  const inWorld = t>2.3 && t<15.6;
+  const run = lin(t,2.35,2.9) * (1-lin(t,15.5,15.6));
+  const ph=t*13; const step=Math.sin(ph)*run;
+  const p={run:run>0.3,ph,step,armL:mix(.2,.9*Math.sin(ph),run),armR:mix(-.2,-.9*Math.sin(ph),run),eyes:'flat',mouth:'flat'};
+  let grey=1;
+  if(t<1.95){ p.eyes='flat'; p.mouth='flat'; }
+  else if(t<2.35){ p.eyes='dot'; p.mouth='o'; grey=1-eo(lin(t,1.95,2.25)); }
+  else { grey=0; p.eyes='fierce'; p.mouth='grin'; p.look=-14; }
+  if(t>=6.42&&t<10.42){ grey=1; p.eyes='dot'; p.mouth='smile'; }
+  if(t>=10.42&&t<13.2){ p.eyes='dot'; p.mouth='o'; }
+  if(t>=15.6){ grey=0; p.eyes='happy'; p.mouth='grin'; p.blush=1; p.armR=-2.6+Math.sin(t*6)*.12; p.armL=.25;
+    if(t>18.7){p.armR=-1.5; p.armL=1.5;} }
+  // placement: big & centred on the set, smaller on the ice while racing
+  const k=eio(lin(t,2.3,2.9))*(1-eio(lin(t,15.55,15.8)));
+  const sc=mix(1.0,0.64,k), x=mix(540,360,k) + Math.sin(t*0.9)*20*k, y=mix(1760,1570,k) - Math.abs(Math.sin(ph))*18*run + Math.sin(t*2.2)*4*(1-run);
+  let sc2=sc, y2=y; if(t>15.6){ const q=eio(lin(t,15.6,15.9)); sc2=mix(1,0.85,q); y2=mix(1760,1810,q)+Math.sin(t*2.2)*4; }
+  const lean=0.12*run;
+  if(inWorld){ // ice shadow + soft reflection
+    hc.save(); hc.translate(x,y+6); hc.scale(sc,sc); hc.fillStyle='rgba(40,30,70,.28)'; hc.beginPath(); hc.ellipse(0,0,140,34,0,0,7); hc.fill(); hc.restore();
+  }
+  hc.save(); hc.translate(x,y2); hc.scale(sc2,sc2); hc.rotate(lean); hc.filter=`grayscale(${grey}) brightness(${mix(1,1.04,grey)})`; drawHero(hc,p); hc.restore();
+  // ---------- prompt box ----------
+  const pa = (t<6.3?1:1-lin(t,6.3,6.5)) + lin(t,20.6,20.85)*(t>20?1:0);
+  let typed=''; for(let i=0;i<PW.length;i++){ const wi=4+i; const a=lin(t,W[wi][1]-0.02,W[wi][2]); if(a<=0) break; typed+=(i?' ':'')+PW[i].slice(0,Math.ceil(PW[i].length*a)); }
+  if(t>20) typed='';
+  ptxt.textContent=typed; caret.style.opacity=(Math.floor(t*2.2)%2===0||(t>1.9&&t<6))?1:0;
+  set(prompt,Math.min(1,pa),`translateY(${(1-eo(lin(t,0,0.25)))*-30}px)`);
+  // ---------- CUT / REC frame ----------
+  const ra=(t>=6.24&&t<10.42)?1:0; set(rec,ra,`scale(${mix(1.06,1,eo(lin(t,6.24,6.45)))})`);
+  set(flash, t>=6.24? Math.max(0,1-lin(t,6.24,6.4))*0.8 : 0);
+  // ---------- circles + chips ----------
+  const d1=eo(lin(t,12.4,12.85)), d1o=1-lin(t,13.35,13.55); c1.style.strokeDashoffset=L1*(1-d1); c1.style.opacity=t>12.38?d1o:0;
+  const d2=eo(lin(t,14.62,15.0)), d2o=1-lin(t,15.55,15.62); c2.style.strokeDashoffset=L2*(1-d2); c2.style.opacity=t>14.6?d2o:0;
+  const fa1=lin(t,12.7,12.85)*(1-lin(t,13.5,13.6)); set(chipA,fa1,`scale(${mix(.7,1,back(lin(t,12.7,12.9)))})`);
+  $('chipAt').innerHTML = t<13.2?'fixing…':'<span class="ok">✓ fixed</span>'; $('chipAb').style.width=(100*eio(lin(t,12.75,13.2)))+'%';
+  const fa2=lin(t,14.85,15.0)*(1-lin(t,15.55,15.62)); set(chipB,fa2,`scale(${mix(.7,1,back(lin(t,14.85,15.05)))})`);
+  $('chipBt').innerHTML = t<15.3?'fixing…':'<span class="ok">✓ fixed</span>'; $('chipBb').style.width=(100*eio(lin(t,14.9,15.3)))+'%';
+  // ---------- tail: 12 question chips -> ✓ -> book + link ----------
+  const qIn=T(38), fixT=T(40), outT=T(42);
+  qEls.forEach((el,i)=>{ const a=back(lin(t,qIn-0.15+i*0.07,qIn+0.25+i*0.07)); const o=eio(lin(t,outT-0.1+i*0.02,outT+0.3+i*0.02));
+    const [qx,qy]=QPOS[i]; const dx=(i%2?1:-1)*(1-Math.min(1,a))*700 + (i%2?1:-1)*o*800;
+    el.style.left=qx+'px'; el.style.top=qy+'px'; set(el,t>15.6&&a>0?1-o:0,`translateX(calc(-50% + ${dx}px)) rotate(${(i%2?1:-1)*(2-a*1.6)}deg)`);
+    el.lastChild.style.opacity = lin(t,fixT+i*0.05,fixT+0.1+i*0.05); });
+  const ba=back(lin(t,outT+0.15,outT+0.6)), bo=1-lin(t,20.45,20.65); set(book,t>outT?Math.min(1,ba)*bo:0,`translateY(${(1-Math.min(1,ba))*-500}px) rotate(${(1-ba)*-8 + Math.sin(t*1.2)*1.2}deg)`);
+  const pla=back(lin(t,T(46)-0.05,T(46)+0.3)); set(pill,t>T(46)-0.05?Math.min(1,pla)*bo:0,`scale(${Math.max(0,pla)})`);
+  // ---------- captions ----------
+  captions(t);
+};
+document.fonts.ready.then(()=>{ window.READY=true; });
+</script>
+</body></html>
