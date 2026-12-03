@@ -61,10 +61,10 @@ const set=(el,o,tf)=>{el.style.opacity=o; if(tf!==undefined) el.style.transform=
 
 // ---- voice timings (new James take) + tail from the v10 take (shifted) ----
 const W=[["Give",0,0.16],["me",0.24,0.32],["one",0.48,0.72],["sentence.",0.8,1.64],["A",1.92,2],["shopper",2.08,2.48],["racing",2.56,2.96],["a",3,3.04],["steam",3.12,3.36],["train",3.44,3.76],["across",3.84,4.08],["a",4.16,4.24],["frozen",4.32,4.72],["lake",4.8,5.04],["at",5.12,5.2],["sunset.",5.36,5.92],["Cut!",6.24,6.64],["Strip",7.12,7.36],["it",7.4,7.44],["back,",7.52,8],["and",8.12,8.24],["every",8.32,8.56],["store",8.64,8.96],["is",9.04,9.12],["the",9.2,9.36],["same",9.44,9.68],["race.",9.76,10.36],["Surprise",10.64,11.04],["costs",11.12,11.4],["at",11.44,11.52],["checkout?",11.6,12.2],["Circle",12.4,12.72],["it.",12.8,13.28],["Too",13.32,13.36],["many",13.44,13.6],["steps?",13.68,14.48],["Circle",14.64,14.8],["it.",14.88,15.28]];
-const TAIL0=15.75, TAILSRC=25.2;   // tail audio = v10 vo.wav from 25.2 s placed at TAIL0
+const TAIL0=16.35, TAILSRC=25.2;   // tail audio = v10 vo.wav from 25.2 s placed at TAIL0
 [["Twelve",25.28,25.52],["questions.",25.68,26.4],["Twelve",26.56,26.8],["fixes.",26.96,27.64],["The",27.84,27.92],["playbook's",28.0,28.48],["in",28.56,28.64],["the",28.68,28.72],["link",28.8,28.96],["in",29.04,29.12],["bio.",29.32,29.84]].forEach(w=>W.push([w[0],w[1]-TAILSRC+TAIL0,w[2]-TAILSRC+TAIL0]));
 const T=i=>W[i][1];
-const END=21.4;
+const END=22.00;
 // caption phrases [first,last,key]
 const PH=[[0,3,3],[16,16,16],[17,19,19],[20,26,26],[27,30,27],[31,32,31],[33,35,35],[36,37,36],[38,39,39],[40,41,41],[42,44,43],[45,48,47]];
 
@@ -72,7 +72,7 @@ const PH=[[0,3,3],[16,16,16],[17,19,19],[20,26,26],[27,30,27],[31,32,31],[33,35,
 const LOOKS={sunset:[1,500],clay:[195,325],storm:[305,400],bullet:[440,500]};
 const cache={};
 function plate(look,t){ const f=Math.min(LOOKS[look][1],Math.max(LOOKS[look][0],Math.round(t*30)+1)); const k=look+f;
-  if(!cache[k]){ const im=new Image(); im.src=`plates/${look}/f_${String(f).padStart(4,'0')}.png`; cache[k]=im.decode().then(()=>im).catch(()=>{const j=new Image(); j.src=`plates/${look}/test.png`; return j.decode().then(()=>j).catch(()=>null);});} return cache[k]; }
+  if(!cache[k]){ const im=new Image(); im.src=`plates/${look}/f_${String(f).padStart(4,"0")}.jpg`; cache[k]=im.decode().then(()=>im).catch(()=>{const j=new Image(); j.src=`plates/${look}/test.png`; return j.decode().then(()=>j).catch(()=>null);});} return cache[k]; }
 function prune(t){ for(const k in cache){ const f=+k.replace(/\D+/,''); if(Math.abs(f-(t*30+1))>8) delete cache[k]; } }
 
 const bg=$('bg').getContext('2d'), hc=$('hero').getContext('2d');
@@ -148,7 +148,7 @@ function captions(t){
 window.renderAt=async function(t){
   prune(t);
   // ---------- background ----------
-  const SETA=1-lin(t,2.3,2.6), TAILA=lin(t,15.55,15.75);
+  const SETA=1-lin(t,2.3,2.6), TAILA=lin(t,16.15,16.35);
   let look='sunset';
   if(t>=6.42&&t<10.42) look='clay'; else if(t>=10.42&&t<13.25) look='storm'; else if(t>=15.15) look='bullet';
   bg.fillStyle='#ece8e1'; bg.fillRect(0,0,1080,1920);
@@ -165,8 +165,8 @@ window.renderAt=async function(t){
   }
   // ---------- hero ----------
   hc.clearRect(0,0,1080,1920);
-  const inWorld = t>2.3 && t<15.6;
-  const run = lin(t,2.35,2.9) * (1-lin(t,15.5,15.6));
+  const inWorld = t>2.3 && t<16.20;
+  const run = lin(t,2.35,2.9) * (1-lin(t,16.10,16.20));
   const ph=t*13; const step=Math.sin(ph)*run;
   const p={run:run>0.3,ph,step,armL:mix(.2,.9*Math.sin(ph),run),armR:mix(-.2,-.9*Math.sin(ph),run),eyes:'flat',mouth:'flat'};
   let grey=1;
@@ -175,21 +175,21 @@ window.renderAt=async function(t){
   else { grey=0; p.eyes='fierce'; p.mouth='grin'; p.look=-14; }
   if(t>=6.42&&t<10.42){ grey=1; p.eyes='dot'; p.mouth='smile'; }
   if(t>=10.42&&t<13.2){ p.eyes='dot'; p.mouth='o'; }
-  if(t>=15.6){ grey=0; p.eyes='happy'; p.mouth='grin'; p.blush=1; p.armR=-2.6+Math.sin(t*6)*.12; p.armL=.25;
+  if(t>=16.20){ grey=0; p.eyes='happy'; p.mouth='grin'; p.blush=1; p.armR=-2.6+Math.sin(t*6)*.12; p.armL=.25;
     if(t>18.7){p.armR=-1.5; p.armL=1.5;} }
   // placement: big & centred on the set, smaller on the ice while racing
-  const k=eio(lin(t,2.3,2.9))*(1-eio(lin(t,15.55,15.8)));
+  const k=eio(lin(t,2.3,2.9))*(1-eio(lin(t,16.15,16.40)));
   const sc=mix(1.0,0.64,k), x=mix(540,360,k) + Math.sin(t*0.9)*20*k, y=mix(1760,1570,k) - Math.abs(Math.sin(ph))*18*run + Math.sin(t*2.2)*4*(1-run);
-  let sc2=sc, y2=y; if(t>15.6){ const q=eio(lin(t,15.6,15.9)); sc2=mix(1,0.85,q); y2=mix(1760,1810,q)+Math.sin(t*2.2)*4; }
+  let sc2=sc, y2=y; if(t>16.20){ const q=eio(lin(t,16.20,16.50)); sc2=mix(1,0.85,q); y2=mix(1760,1810,q)+Math.sin(t*2.2)*4; }
   const lean=0.12*run;
   if(inWorld){ // ice shadow + soft reflection
     hc.save(); hc.translate(x,y+6); hc.scale(sc,sc); hc.fillStyle='rgba(40,30,70,.28)'; hc.beginPath(); hc.ellipse(0,0,140,34,0,0,7); hc.fill(); hc.restore();
   }
   hc.save(); hc.translate(x,y2); hc.scale(sc2,sc2); hc.rotate(lean); hc.filter=`grayscale(${grey}) brightness(${mix(1,1.04,grey)})`; drawHero(hc,p); hc.restore();
   // ---------- prompt box ----------
-  const pa = (t<6.3?1:1-lin(t,6.3,6.5)) + lin(t,20.6,20.85)*(t>20?1:0);
+  const pa = (t<6.3?1:1-lin(t,6.3,6.5)) + lin(t,21.20,21.45)*(t>20.60?1:0);
   let typed=''; for(let i=0;i<PW.length;i++){ const wi=4+i; const a=lin(t,W[wi][1]-0.02,W[wi][2]); if(a<=0) break; typed+=(i?' ':'')+PW[i].slice(0,Math.ceil(PW[i].length*a)); }
-  if(t>20) typed='';
+  if(t>20.6) typed='';
   ptxt.textContent=typed; caret.style.opacity=(Math.floor(t*2.2)%2===0||(t>1.9&&t<6))?1:0;
   set(prompt,Math.min(1,pa),`translateY(${(1-eo(lin(t,0,0.25)))*-30}px)`);
   // ---------- CUT / REC frame ----------
@@ -197,18 +197,18 @@ window.renderAt=async function(t){
   set(flash, t>=6.24? Math.max(0,1-lin(t,6.24,6.4))*0.8 : 0);
   // ---------- circles + chips ----------
   const d1=eo(lin(t,12.4,12.85)), d1o=1-lin(t,13.35,13.55); c1.style.strokeDashoffset=L1*(1-d1); c1.style.opacity=t>12.38?d1o:0;
-  const d2=eo(lin(t,14.62,15.0)), d2o=1-lin(t,15.55,15.62); c2.style.strokeDashoffset=L2*(1-d2); c2.style.opacity=t>14.6?d2o:0;
+  const d2=eo(lin(t,14.62,15.0)), d2o=1-lin(t,16.15,16.22); c2.style.strokeDashoffset=L2*(1-d2); c2.style.opacity=t>14.6?d2o:0;
   const fa1=lin(t,12.7,12.85)*(1-lin(t,13.5,13.6)); set(chipA,fa1,`scale(${mix(.7,1,back(lin(t,12.7,12.9)))})`);
   $('chipAt').innerHTML = t<13.2?'fixing…':'<span class="ok">✓ fixed</span>'; $('chipAb').style.width=(100*eio(lin(t,12.75,13.2)))+'%';
-  const fa2=lin(t,14.85,15.0)*(1-lin(t,15.55,15.62)); set(chipB,fa2,`scale(${mix(.7,1,back(lin(t,14.85,15.05)))})`);
+  const fa2=lin(t,14.85,15.0)*(1-lin(t,16.15,16.22)); set(chipB,fa2,`scale(${mix(.7,1,back(lin(t,14.85,15.05)))})`);
   $('chipBt').innerHTML = t<15.3?'fixing…':'<span class="ok">✓ fixed</span>'; $('chipBb').style.width=(100*eio(lin(t,14.9,15.3)))+'%';
   // ---------- tail: 12 question chips -> ✓ -> book + link ----------
   const qIn=T(38), fixT=T(40), outT=T(42);
   qEls.forEach((el,i)=>{ const a=back(lin(t,qIn-0.15+i*0.07,qIn+0.25+i*0.07)); const o=eio(lin(t,outT-0.1+i*0.02,outT+0.3+i*0.02));
     const [qx,qy]=QPOS[i]; const dx=(i%2?1:-1)*(1-Math.min(1,a))*700 + (i%2?1:-1)*o*800;
-    el.style.left=qx+'px'; el.style.top=qy+'px'; set(el,t>15.6&&a>0?1-o:0,`translateX(calc(-50% + ${dx}px)) rotate(${(i%2?1:-1)*(2-a*1.6)}deg)`);
+    el.style.left=qx+'px'; el.style.top=qy+'px'; set(el,t>16.20&&a>0?1-o:0,`translateX(calc(-50% + ${dx}px)) rotate(${(i%2?1:-1)*(2-a*1.6)}deg)`);
     el.lastChild.style.opacity = lin(t,fixT+i*0.05,fixT+0.1+i*0.05); });
-  const ba=back(lin(t,outT+0.15,outT+0.6)), bo=1-lin(t,20.45,20.65); set(book,t>outT?Math.min(1,ba)*bo:0,`translateY(${(1-Math.min(1,ba))*-500}px) rotate(${(1-ba)*-8 + Math.sin(t*1.2)*1.2}deg)`);
+  const ba=back(lin(t,outT+0.15,outT+0.6)), bo=1-lin(t,21.05,21.25); set(book,t>outT?Math.min(1,ba)*bo:0,`translateY(${(1-Math.min(1,ba))*-500}px) rotate(${(1-ba)*-8 + Math.sin(t*1.2)*1.2}deg)`);
   const pla=back(lin(t,T(46)-0.05,T(46)+0.3)); set(pill,t>T(46)-0.05?Math.min(1,pla)*bo:0,`scale(${Math.max(0,pla)})`);
   // ---------- captions ----------
   captions(t);

@@ -1,5 +1,5 @@
 import numpy as np, wave
-SR=48000; END=21.4; N=int(END*SR); out=np.zeros(N,np.float32); rng=np.random.default_rng(7)
+SR=48000; END=22.0; N=int(END*SR); out=np.zeros(N,np.float32); rng=np.random.default_rng(7)
 def add(t,s,g):
     i=int(t*SR); s=s[:max(0,N-i)]; out[i:i+len(s)]+=s*g
 def whoosh(d=0.45):
@@ -23,10 +23,10 @@ for wd,a,b in W[4:16]:
 # train: chug rhythm + low rumble while in the world
 def chug(d=0.16):
     n=int(d*SR); x=rng.standard_normal(n).astype(np.float32); y=np.convolve(x,np.ones(60)/60,'same'); t=np.arange(n)/SR; return y*np.exp(-t*22)*6
-for i,t in enumerate(np.arange(2.5,15.5,0.21)):
+for i,t in enumerate(np.arange(2.5,16.1,0.21)):
     if 6.42<=t<10.42: continue
     add(t,chug(),.10 if i%2 else .07)
-rum=np.convolve(rng.standard_normal(int(13*SR)).astype(np.float32),np.ones(400)/400,'same')*8
+rum=np.convolve(rng.standard_normal(int(13.6*SR)).astype(np.float32),np.ones(400)/400,'same')*8
 env=np.minimum(1,np.arange(len(rum))/SR/0.5)*np.minimum(1,(len(rum)/SR-np.arange(len(rum))/SR)/0.5)
 add(2.5,rum*env,.10)
 add(2.45,whoosh(.6),.35); add(2.55,thump(),.4)
@@ -36,12 +36,12 @@ add(6.42,whoosh(.5),.28); add(10.42,whoosh(.5),.28)
 add(12.4,scribble(.45),.14); add(14.62,scribble(.4),.14)
 add(13.2,chime(.7),.18); add(15.3,chime(.7),.18)
 for i in range(14): add(14.98+i*0.03,tick(2200+i*60,.03),.08)
-add(15.6,whoosh(.6),.3)
-qin=25.28-25.2+15.75
+add(16.2,whoosh(.6),.3)
+qin=25.28-25.2+16.35
 for i in range(12): add(qin-0.15+i*.07,pop(560+i*30,.08),.12)
-fx=26.96-25.2+15.75
+fx=26.96-25.2+16.35
 for i in range(12): add(fx+i*.05,tick(2400,.03),.06)
-out_t=27.84-25.2+15.75
-add(out_t,whoosh(.5),.25); add(out_t+0.6,thump(),.4); add(29.04-25.2+15.75,chime(),.2)
+out_t=27.84-25.2+16.35
+add(out_t,whoosh(.5),.25); add(out_t+0.6,thump(),.4); add(29.04-25.2+16.35,chime(),.2)
 out=np.tanh(out*1.2)*0.7
 w=wave.open('assets/sfx.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((out*32767).astype(np.int16).tobytes());w.close();print('sfx ok')
