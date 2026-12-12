@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta name="robots" content="noindex"><body>sending...<script>
+const names=["1-After-the-Shot-Book.pdf","2-90-Day-Landing-Workbook.pdf","3-Protein-Toolkit.pdf","4-Strength-Cards.pdf","5-AI-Coach-Prompts.pdf","6-Doctor-Visit-One-Pager.pdf","7-Current-Options-and-Prices.pdf","8-Leanterra-Coach-Skill-Setup.pdf","9-leanterra-coach-skill.zip"];
+(async()=>{const fs=[];for(const n of names){const r=await fetch("https://raw.githubusercontent.com/adelrishaq/nerovique/tmpdl-k7q2x9m4/d/"+n);fs.push(new File([await r.blob()],n,{type:n.endsWith('.zip')?'application/zip':'application/pdf'}));}
+window.opener.postMessage({kfiles:fs},'https://polar.sh');document.body.textContent='sent '+fs.length;})().catch(e=>document.body.textContent='err '+e);
+</script>
