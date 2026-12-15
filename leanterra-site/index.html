@@ -1,162 +1,416 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>After the Shot — Leanterra</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="shortcut icon" href="favicon.ico"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="claude:search" content="Sales page preview for a digital book called After the Shot by Leanterra, laid out like a creator-store site: hero with a product shelf, numbered aisle list, featured product window, open-the-box contents, FAQ. Deep green, cream and terracotta palette. Similar to a digital product store landing page.">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Sales page for a digital book and kit called After the Shot by Leanterra. A deep forest-green poster hero with layered hills, a rising terracotta sun and the book standing on the ridge, then a drawn weight line that levels off into a landing zone, a ledger of published figures with sources, the six kit files as paper covers, an open-book contents spread, price and FAQ. Calm, editorial ebook landing page.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--dk:#1d2a1f;--dk2:#25362a;--cream:#F3EBDD;--ink:#1d2a1f;--terra:#D4703F;--sage:#8FA586;--line:#d9ccb4}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink)}
-.mono{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
-.eb{color:var(--terra);display:flex;align-items:center;gap:10px}.eb:before{content:"";width:22px;height:2px;background:var(--terra)}
-h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:.98}
-h1{font-size:clamp(46px,6.6vw,92px)}h2{font-size:clamp(38px,5vw,68px)}
-.w{max-width:1170px;margin:0 auto;padding:0 28px}.acc{color:var(--terra)}
-/* nav */
-header{position:sticky;top:0;z-index:20;background:rgba(29,42,31,.92);backdrop-filter:blur(10px);color:var(--cream);border-bottom:1px solid rgba(255,255,255,.08)}
-header .w{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font-weight:800;font-size:19px;display:flex;gap:8px;align-items:center}.logo svg{width:18px;color:var(--terra)}
-nav{display:flex;gap:26px;align-items:center;font-size:14px}nav a{color:var(--cream);text-decoration:none;opacity:.85}
-.pill{border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:6px 14px;font-size:12px}
-/* tag buttons */
-.tag{display:inline-flex;align-items:center;gap:12px;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;padding:14px 18px 14px 30px;clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 50%);transition:transform .2s}
-.tag:before{content:"";position:absolute;margin-left:-18px;width:7px;height:7px;border-radius:50%;background:var(--dk)}
-.tag{position:relative}.tag b{background:var(--dk);width:34px;height:34px;display:grid;place-items:center;font-size:14px}
-.tag:hover{transform:translateX(3px)}.tag.out{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+:root{color-scheme:light;--night:#132219;--forest:#1F3A2A;--moss:#2C4E39;--cream:#F4EEE2;--paper:#FBF7EF;--sage:#DDE5D4;--terra:#CC6A3D;--terra-d:#AE532B;--glow:#F2B48C;--ink:#17241C;--mute:#55635A;--line:#E2D7C3;--pad:max(22px,5vw)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600;line-height:1.05;margin:0;letter-spacing:-.015em}
+h1{font-size:clamp(44px,6.4vw,88px);font-weight:400;letter-spacing:-.025em}
+h2{font-size:clamp(34px,4.2vw,54px);font-weight:400}
+h3{font-size:24px}
+p{margin:0}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--mute);max-width:33em}
+.on-dark .lead,.on-dark .mute{color:#BFCBB9}
+.pre{font-size:15px;font-weight:600;color:var(--terra-d);margin-bottom:16px}
+.on-dark .pre{color:var(--glow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 28px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;text-align:center;transition:background .2s,transform .2s,box-shadow .2s}
+.btn.p{background:var(--terra);color:#fff;box-shadow:0 10px 24px -10px rgba(174,83,43,.7)}
+.btn.p:hover{background:var(--terra-d);transform:translateY(-1px)}
+.btn.g{color:#F4EEE2;box-shadow:inset 0 0 0 1.5px rgba(244,238,226,.35)}
+.btn.g:hover{box-shadow:inset 0 0 0 1.5px #F4EEE2}
+.btn svg{width:18px;height:18px;flex:none}
+a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+
+.note{background:#0C1610;color:#AFBDAA;font-size:13px;text-align:center;padding:7px 16px}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(19,34,25,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#F4EEE2}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:18px;text-decoration:none}
+.logo svg{width:20px;height:20px;color:var(--terra)}
+nav{display:flex;align-items:center;gap:28px;font-size:15px}
+nav a:not(.btn){text-decoration:none;color:#C9D4C3}
+nav a:not(.btn):hover{color:#fff}
+header .btn{min-height:42px;padding:0 20px;font-size:15px}
+
 /* hero */
-.hero{background:radial-gradient(60% 60% at 70% 40%,#3a4a35 0,var(--dk) 70%);color:var(--cream);padding:70px 0 130px;position:relative;overflow:hidden}
-.hero .w{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}
-.hero h1 em{font-style:normal;color:var(--terra);border-bottom:6px solid var(--terra);display:inline-block;line-height:1}
-.hero p.l{margin:26px 0 30px;max-width:470px;opacity:.85;font-size:17px}
-.row{display:flex;gap:14px;flex-wrap:wrap}
-.receipt{margin-top:40px;background:#f6efdf;color:var(--ink);padding:18px 20px 26px;width:330px;font-family:'Space Mono',monospace;font-size:12px;position:relative;
- clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95% 100%,90% calc(100% - 10px),85% 100%,80% calc(100% - 10px),75% 100%,70% calc(100% - 10px),65% 100%,60% calc(100% - 10px),55% 100%,50% calc(100% - 10px),45% 100%,40% calc(100% - 10px),35% 100%,30% calc(100% - 10px),25% 100%,20% calc(100% - 10px),15% 100%,10% calc(100% - 10px),5% 100%,0 calc(100% - 10px))}
-.receipt h4{letter-spacing:.14em;font-weight:700;margin-bottom:8px;border-bottom:1px dashed #b9ab8c;padding-bottom:8px}
-.receipt div{display:flex;justify-content:space-between;padding:2px 0}.receipt .t{margin-top:8px;border-top:1px dashed #b9ab8c;padding-top:8px;color:#6a6a55}
-/* shelf */
-.shelf{position:relative;height:560px;perspective:1100px}
-.sh{position:absolute;left:0;right:0;height:14px;background:#3b2f25;box-shadow:0 18px 26px rgba(0,0,0,.45);transform:rotateX(55deg)}
-.s1{top:210px}.s2{top:400px}
-.bx{position:absolute;width:120px;transition:transform .35s;cursor:default}
-.bx:hover{transform:translateY(-14px) scale(1.04);z-index:4}
-.bx .cv{display:block;width:100%;box-shadow:-8px 10px 0 rgba(0,0,0,.25),0 18px 24px rgba(0,0,0,.4);border-radius:3px 6px 6px 3px}
-.bx .pt{position:absolute;left:50%;top:-34px;transform:translateX(-50%);background:#f6efdf;color:var(--ink);padding:4px 10px;border-radius:4px;font-size:11px;font-weight:700;white-space:nowrap;opacity:0;transition:.25s}
-.bx:hover .pt{opacity:1}
-.mini{height:150px;border-radius:3px 6px 6px 3px;padding:12px;color:#fff;font-weight:800;font-size:15px;line-height:1.05;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:-8px 10px 0 rgba(0,0,0,.25),0 18px 24px rgba(0,0,0,.4)}
-.mini small{font-family:'Space Mono',monospace;font-weight:400;font-size:9px;letter-spacing:.1em;margin-top:6px;opacity:.9;text-transform:uppercase}
-/* band */
-.edge{height:26px;background:var(--cream);margin-top:-26px;position:relative;clip-path:polygon(0 100%,0 40%,100% 0,100% 100%)}
-.band{background:var(--dk);color:var(--cream);transform:rotate(-1.4deg);margin:-8px -20px 0;padding:30px 0 22px;border-block:3px solid var(--terra);position:relative;z-index:3;overflow:hidden;box-shadow:0 20px 40px rgba(29,42,31,.25)}
-.r1,.r2{overflow:hidden;white-space:nowrap}.t1,.t2{display:inline-flex;align-items:center;gap:36px}
-.t1{animation:mq 50s linear infinite}.t2{animation:mqr 60s linear infinite;margin-top:16px}
-.bg{font-size:21px;font-weight:500;display:inline-flex;align-items:baseline;gap:14px}.bg b{font-size:58px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--cream);-webkit-text-stroke:0}
-.sun{width:34px;flex:none}
-.sm{font:12px 'Space Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--sage)}.sm.dim{color:var(--terra)}
-.band:hover .t1,.band:hover .t2{animation-play-state:paused}
-@keyframes mq{to{transform:translateX(-50%)}}@keyframes mqr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-body{overflow-x:hidden}section{padding:120px 0 96px}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin:16px 0 50px}.head p{max-width:300px;font-size:15px}
-/* aisles */
-.aisle{display:grid;grid-template-columns:50px 1.1fr 1.6fr 120px;gap:20px;align-items:center;padding:24px 14px;border-top:1px solid var(--line);transition:.25s;text-decoration:none;color:inherit}
-.aisle:last-child{border-bottom:1px solid var(--line)}
-.aisle h3{font-size:36px}.aisle p{font-size:14px}.aisle small{display:block;color:var(--terra)}
-.aisle .go{opacity:0;text-align:right}
-.aisle:hover{background:var(--dk);color:var(--cream)}.aisle:hover .go{opacity:1}
-/* window */
-.win{background:var(--dk);color:var(--cream);text-align:center;padding:100px 0}
-.win p.s{opacity:.8;margin:16px 0 50px}
-.stage{position:relative;max-width:560px;margin:0 auto}
-.stage img{width:100%;border-radius:10px;box-shadow:0 40px 80px rgba(0,0,0,.55)}
-.fb{position:absolute;top:18px;left:-14px;background:var(--terra);color:var(--ink);padding:5px 12px;transform:rotate(-4deg);font-family:'Space Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.12em}
-.info{background:#f6efdf;color:var(--ink);text-align:left;max-width:420px;margin:-70px auto 0;position:relative;padding:22px 24px 34px;
- clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95% 100%,90% calc(100% - 10px),85% 100%,80% calc(100% - 10px),75% 100%,70% calc(100% - 10px),65% 100%,60% calc(100% - 10px),55% 100%,50% calc(100% - 10px),45% 100%,40% calc(100% - 10px),35% 100%,30% calc(100% - 10px),25% 100%,20% calc(100% - 10px),15% 100%,10% calc(100% - 10px),5% 100%,0 calc(100% - 10px))}
-.info h3{font-size:30px;margin:6px 0 10px}.chips span{display:inline-block;background:#e8dec9;font-family:'Space Mono',monospace;font-size:11px;padding:3px 8px;margin:0 4px 6px 0;border-radius:3px}
-.info .pr{font-size:30px;font-weight:800;margin:10px 0}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:64px;text-align:left}
-.card .im{aspect-ratio:4/3;border-radius:10px;display:flex;align-items:flex-end;padding:16px;font-size:22px;font-weight:800;line-height:1;position:relative;color:#fff}
-.card .im em{position:absolute;top:12px;left:12px;background:var(--terra);color:var(--ink);font:700 11px 'Space Mono',monospace;padding:3px 8px;font-style:normal}
-.card div.m{display:flex;justify-content:space-between;margin-top:12px;font-weight:700}.card small{display:block;color:#aab8a2;font-family:'Space Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.1em}
-/* box */
-.box{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.sheet{background:var(--dk);color:var(--cream);padding:34px;border-radius:6px;transform:rotate(-2deg);box-shadow:0 30px 50px rgba(29,42,31,.3);font-family:'Space Mono',monospace;font-size:13px}
-.sheet h4{color:var(--terra);letter-spacing:.14em;margin-bottom:14px}.sheet div{display:flex;gap:16px;padding:8px 0;border-top:1px solid rgba(255,255,255,.15)}.sheet b{color:var(--terra)}
-.box p{margin:20px 0 28px;max-width:420px}
-/* phases */
-.dk{background:var(--dk);color:var(--cream)}
-.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
-.ph div{border:1px solid rgba(255,255,255,.18);padding:30px;border-radius:6px}.ph h3{font-size:34px;margin:10px 0}
-.ph p{opacity:.8;font-size:15px}
+.hero{background:linear-gradient(180deg,var(--night) 0%,#1A3324 55%,#24442F 100%);color:#F4EEE2;text-align:center;position:relative;overflow:hidden;padding-top:clamp(48px,7vw,96px)}
+.hero .lead{margin:22px auto 34px;max-width:36em}
+.hero h1{max-width:12em;margin:0 auto}
+.hero h1 em{font-style:italic}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.trust{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 26px;margin:26px 0 0;padding:0;list-style:none;font-size:14px;color:#BFCBB9}
+.trust li{display:flex;gap:8px;align-items:center}
+.trust svg{width:16px;height:16px;color:var(--glow)}
+.scene{position:relative;height:clamp(300px,36vw,520px);margin-top:clamp(28px,4vw,48px)}
+.scene svg.land{position:absolute;inset:0;width:100%;height:100%}
+.scene .cover{position:absolute;left:50%;bottom:clamp(54px,8.5vw,122px);width:clamp(150px,16vw,230px);transform:translateX(-50%) rotate(-1.5deg);border-radius:3px 8px 8px 3px;box-shadow:-16px 26px 40px -12px rgba(6,14,9,.75)}
+.scene .shadow{position:absolute;left:50%;bottom:clamp(44px,7.8vw,110px);width:clamp(170px,18vw,260px);height:20px;transform:translateX(-46%);background:radial-gradient(closest-side,rgba(6,14,9,.6),transparent)}
+
+/* plan */
+.line-sec{padding:clamp(72px,9vw,124px) 0}
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,5vw,72px);align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+.chart{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(16px,2.4vw,30px) clamp(10px,2vw,28px) 14px;margin:0}
+#curve{width:100%;height:clamp(240px,30vw,360px);display:block}
+#curve text{font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;fill:#17241C}
+#curve text.s{font-weight:500;font-size:13px;fill:#55635A}
+.cap{font-size:13px;color:var(--mute);text-align:right;padding:4px 8px 0}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin:clamp(28px,4vw,44px) 0 0;list-style:none;padding:0}
+.phases li{border-top:2px solid var(--ink);padding-top:18px}
+.phases li:nth-child(2){border-color:var(--terra)}
+.phases small{display:block;font-size:14px;font-weight:600;color:var(--terra-d);margin-bottom:6px}
+.phases h3{font-size:30px;font-weight:400}
+.phases p{color:var(--mute);margin-top:10px}
+
+/* ledger */
+.ledger{background:var(--forest);color:#F4EEE2;padding:clamp(72px,9vw,120px) 0}
+.rows{border-top:1px solid rgba(244,238,226,.2)}
+.r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1fr);gap:10px 40px;align-items:baseline;padding:clamp(22px,3vw,34px) 0;border-bottom:1px solid rgba(244,238,226,.2)}
+.r b{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(46px,6vw,80px);line-height:1;color:var(--glow);letter-spacing:-.02em}
+.r p{font-size:clamp(17px,1.5vw,20px)}
+.r span{font-size:14px;color:#A8B7A2;text-align:right}
+.lfoot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 32px;margin-top:24px;font-size:14px;color:#A8B7A2}
+.lfoot strong{color:#F4EEE2;font-weight:600}
+
+/* kit */
+.kit-sec{background:var(--sage);padding:clamp(72px,9vw,124px) 0}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(18px,2.4vw,32px)}
+.doc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:start}
+.mini{position:relative;aspect-ratio:3/4;border-radius:3px 7px 7px 3px;padding:10px 9px 10px 12px;overflow:hidden;box-shadow:-6px 10px 18px -8px rgba(23,36,28,.5)}
+.mini i{display:block;font-family:Fraunces,Georgia,serif;font-style:normal;font-size:14px;line-height:1.05;position:relative}
+.mini svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:42%}
+.mini:after{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:rgba(0,0,0,.12)}
+.doc h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:19px;font-weight:700;letter-spacing:0;line-height:1.3}
+.doc .t{display:inline-block;font-size:13px;font-weight:600;color:var(--forest);background:rgba(255,255,255,.6);border-radius:999px;padding:2px 10px;margin:6px 0 8px}
+.doc p{font-size:15.5px;color:#3E4C43;line-height:1.55}
+
+/* spread */
+.spread-sec{background:var(--night);color:#F4EEE2;padding:clamp(72px,9vw,124px) 0;text-align:center}
+.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{font-size:14px;border:1px solid rgba(244,238,226,.25);border-radius:999px;padding:5px 14px;color:#D9E1D3}
+.spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:980px;margin:clamp(32px,4vw,52px) auto 0;border-radius:6px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);position:relative;text-align:left}
+.spread:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:40px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(0,0,0,.16) 45%,rgba(0,0,0,.24) 50%,rgba(0,0,0,.1) 55%,transparent);pointer-events:none}
+.pg{background:var(--paper);color:var(--ink);padding:clamp(22px,4vw,52px)}
+.pg.l{border-radius:6px 0 0 6px;display:grid;place-items:center;background:#EFE7D8}
+.pg.l img{width:min(100%,300px);border-radius:2px 5px 5px 2px;box-shadow:-10px 16px 30px -12px rgba(23,36,28,.45)}
+.pg.rt{border-radius:0 6px 6px 0}
+.pg h3{font-size:32px;font-weight:400;margin-bottom:8px}
+.pg .mute{color:var(--mute);font-size:15px;margin-bottom:18px}
+.toc{list-style:none;padding:0;margin:0;counter-reset:c}
+.toc li{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px dotted #CDBFA6;font-size:16.5px}
+.toc li:before{counter-increment:c;content:counter(c);font-family:Fraunces,Georgia,serif;color:var(--terra-d);min-width:1.2em}
+.below{margin-top:36px}
+
+/* fit */
+.fit-sec{padding:clamp(72px,9vw,124px) 0}
+.fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:clamp(28px,4vw,44px)}
+.fit h3{font-size:28px;font-weight:400;padding-bottom:14px;border-bottom:2px solid var(--ink);margin-bottom:6px}
+.fit .n h3{border-color:var(--terra)}
+.fit ul{list-style:none;padding:0;margin:0}
+.fit li{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fit li svg{width:22px;height:22px;flex:none;margin-top:2px;color:var(--moss)}
+.fit .n li svg{color:var(--terra-d)}
+.fit .fine{font-size:14px;color:var(--mute);margin-top:16px}
+
 /* price */
-.bundle{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
-.cal{background:#f6efdf;padding:34px;font-family:'Space Mono',monospace;font-size:13px;border-radius:4px;box-shadow:0 20px 40px rgba(29,42,31,.15)}
-.cal div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #b9ab8c}
-.cal .big{font:800 54px 'Plus Jakarta Sans';border:0;color:var(--terra);letter-spacing:-.04em}
-details{border-top:1px solid var(--line);padding:22px 0}details:last-of-type{border-bottom:1px solid var(--line)}
-summary{font-weight:700;font-size:20px;cursor:pointer}details p{margin-top:10px;max-width:700px}
-.fin{background:var(--terra);color:var(--ink);text-align:center;padding:90px 0}
-.fin .tag{background:var(--dk);color:var(--cream)}.fin .tag b{background:var(--terra)}
-footer{background:var(--dk);color:#aab8a2;padding:36px 0;font-size:13px}
-@media(max-width:900px){.hero .w,.box,.bundle,.cards,.ph{grid-template-columns:1fr}.aisle{grid-template-columns:30px 1fr}.aisle p,.aisle .go{display:none}nav a{display:none}.shelf{height:520px}.head{display:block}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
-<header><div class="w"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4" fill="currentColor"/></svg>Leanterra</div>
-<nav><a href="#aisles">The kit</a><a href="#box">Inside</a><a href="#evidence">Evidence</a><a href="#faq">FAQ</a><span class="pill mono">Kit · $39.90</span><a class="pill mono" style="opacity:1;background:var(--terra);border-color:var(--terra)" href="https://buy.polar.sh/polar_cl_X6nZwzCR87O7gLVcGWcMFtYcAccgUTSedNEA70t0ZKh">Get the book</a></nav></div></header>
+.price-sec{background:linear-gradient(180deg,var(--forest),var(--night));color:#F4EEE2;padding:clamp(72px,9vw,120px) 0 0;text-align:center;overflow:hidden}
+.card{max-width:520px;margin:clamp(28px,4vw,44px) auto 0;background:var(--paper);color:var(--ink);border-radius:26px;padding:clamp(26px,4vw,42px);text-align:left;position:relative;z-index:2;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.card .top b{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:60px;line-height:1}
+.card .top span{font-size:15px;color:var(--mute);text-align:right}
+.card ul{list-style:none;padding:0;margin:0 0 24px}
+.card li{display:flex;gap:12px;align-items:center;padding:8px 0}
+.card li svg{width:20px;height:20px;color:var(--moss);flex:none}
+.card .btn{width:100%}
+.card .fine{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px;font-size:14px;color:var(--mute)}
+.card .fine svg{width:16px;height:16px}
+.hills2{display:block;width:100%;height:clamp(90px,12vw,170px);margin-top:-60px}
 
-<div class="hero"><div class="w"><div>
-<div class="mono eb">Keep it off · Book · Workbook · AI coach</div><br>
-<h1>Everything you need, <em>after the shot.</em></h1>
-<p class="l">Leanterra is a plain-English plan for what comes next: lowering or stopping your GLP-1 without counting every calorie. One book, one workbook, one kit, one checkout.</p>
-<div class="row"><a class="tag" href="#get">Get After the Shot<b>→</b></a><a class="tag out" href="#aisles">See the kit<b style="background:var(--cream);color:var(--dk)">↓</b></a></div>
-<div class="receipt"><h4>LEANTERRA · THE KIT</h4><div><span>After the Shot (book)</span><span>incl.</span></div><div><span>90-day workbook</span><span>incl.</span></div><div><span>Protein + strength kit</span><span>incl.</span></div><div><span>Leanterra Coach (AI)</span><span>incl.</span></div><div class="t"><span>Instant download</span><span>$39.90</span></div></div>
-</div>
-<div class="shelf" aria-hidden="true"><div class="sh s1"></div><div class="sh s2"></div>
-<div class="bx" style="left:4%;top:60px;width:130px"><span class="pt">Workbook</span><div class="mini" style="background:#C9663A;height:150px">90-Day Workbook<small>Workbook</small></div></div>
-<div class="bx" style="left:36%;top:6px;width:170px"><span class="pt">After the Shot · book</span><img class="cv" src="cover.jpg" alt="After the Shot book cover"></div>
-<div class="bx" style="right:3%;top:56px;width:130px"><span class="pt">Protein toolkit</span><div class="mini" style="background:#6E8A68">Protein Toolkit<small>Kit</small></div></div>
-<div class="bx" style="left:8%;top:250px;width:120px"><span class="pt">Strength cards</span><div class="mini" style="background:#35503A">Strength Cards<small>Cards</small></div></div>
-<div class="bx" style="left:40%;top:252px;width:120px"><span class="pt">Doctor-visit sheet</span><div class="mini" style="background:#b9a06e;color:var(--ink)">Doctor Visit Sheet<small>One-pager</small></div></div>
-<div class="bx" style="right:7%;top:250px;width:125px"><span class="pt">Leanterra Coach</span><div class="mini" style="background:#8a4a2e">Leanterra Coach<small>AI skill</small></div></div>
-</div></div></div>
+/* faq */
+.faq-sec{padding:clamp(56px,7vw,96px) 0 clamp(64px,8vw,110px)}
+.faq{max-width:820px;margin:0 auto}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:600;font-size:19px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;transition:transform .2s}
+details[open] summary i{transform:rotate(45deg)}
+details p{padding:0 48px 24px 0;color:var(--mute)}
+.end{text-align:center;padding:0 0 clamp(72px,9vw,120px)}
+.end h2{margin-bottom:26px}
+footer{background:var(--night);color:#A8B7A2;font-size:14px;padding:34px 0}
+footer .w{display:flex;justify-content:space-between;gap:10px 30px;flex-wrap:wrap}
+footer b{color:#F4EEE2}
 
-<div class="band"><div class="r1"><div class="t1"><span class="bg"><b>~60%</b>regained within a year of stopping</span><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#D4703F"/><path d="M1 20h22" stroke="#8FA586" stroke-width="2"/></svg><span class="bg"><b>3.6 vs 9.6 kg</b>regained, exercise vs drug alone</span><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#D4703F"/><path d="M1 20h22" stroke="#8FA586" stroke-width="2"/></svg><span class="bg"><b>~1.8 lb</b>average monthly regain after stopping</span><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#D4703F"/><path d="M1 20h22" stroke="#8FA586" stroke-width="2"/></svg><span class="bg"><b>Minimise</b>regain, never promise zero</span><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#D4703F"/><path d="M1 20h22" stroke="#8FA586" stroke-width="2"/></svg><span class="bg"><b>~60%</b>regained within a year of stopping</span><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#D4703F"/><path d="M1 20h22" stroke="#8FA586" stroke-width="2"/></svg><span class="bg"><b>3.6 vs 9.6 kg</b>regained, exercise vs drug alone</span><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#D4703F"/><path d="M1 20h22" stroke="#8FA586" stroke-width="2"/></svg><span class="bg"><b>~1.8 lb</b>average monthly regain after stopping</span><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#D4703F"/><path d="M1 20h22" stroke="#8FA586" stroke-width="2"/></svg><span class="bg"><b>Minimise</b>regain, never promise zero</span><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#D4703F"/><path d="M1 20h22" stroke="#8FA586" stroke-width="2"/></svg></div></div><div class="r2"><div class="t2"><span class="sm">Source · eClinicalMedicine 2026</span><span class="sm dim">◦</span><span class="sm">Source · S-LiTE trial</span><span class="sm dim">◦</span><span class="sm">Source · BMJ 2026</span><span class="sm dim">◦</span><span class="sm">Source · Leanterra</span><span class="sm dim">◦</span><span class="sm">Source · eClinicalMedicine 2026</span><span class="sm dim">◦</span><span class="sm">Source · S-LiTE trial</span><span class="sm dim">◦</span><span class="sm">Source · BMJ 2026</span><span class="sm dim">◦</span><span class="sm">Source · Leanterra</span><span class="sm dim">◦</span><span class="sm">Source · eClinicalMedicine 2026</span><span class="sm dim">◦</span><span class="sm">Source · S-LiTE trial</span><span class="sm dim">◦</span><span class="sm">Source · BMJ 2026</span><span class="sm dim">◦</span><span class="sm">Source · Leanterra</span><span class="sm dim">◦</span></div></div></div>
+/* mobile bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--paper);border-top:1px solid var(--line);padding:12px max(16px,env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom));box-shadow:0 -12px 30px -16px rgba(23,36,28,.4);transform:translateY(110%);transition:transform .3s}
+.bar.on{transform:none}
+.bar div{font-size:14px;line-height:1.3}
+.bar b{display:block;font-size:16px}
+.bar .btn{min-height:46px;padding:0 20px;font-size:15px}
 
-<section id="aisles"><div class="w"><div class="mono eb">The aisles</div>
-<div class="head"><h2>Six pieces.<br>One checkout.</h2><div><p>Every piece is a file you keep. Download once, use it for as long as you need it.</p><br><a class="tag" href="#get" style="color:#fff">Get everything<b>→</b></a></div></div>
-<a class="aisle" href="#box"><span class="mono">01</span><h3>The book</h3><p><small class="mono">1 book</small>Why weight wants to come back, and the 90-day Landing Plan.</p><span class="go mono">Open aisle →</span></a>
-<a class="aisle" href="#box"><span class="mono">02</span><h3>Workbook</h3><p><small class="mono">90 days</small>Weekly 15-minute check-ins to find your landing weight and 5-lb line.</p><span class="go mono">Open aisle →</span></a>
-<a class="aisle" href="#box"><span class="mono">03</span><h3>Protein toolkit</h3><p><small class="mono">Kit</small>The protein plate, small-meal plans and eating-out orders.</p><span class="go mono">Open aisle →</span></a>
-<a class="aisle" href="#box"><span class="mono">04</span><h3>Strength cards</h3><p><small class="mono">Cards</small>2–3 full-body sessions a week, home or gym versions.</p><span class="go mono">Open aisle →</span></a>
-<a class="aisle" href="#box"><span class="mono">05</span><h3>Doctor-visit sheet</h3><p><small class="mono">One page</small>Take it to your appointment before any medicine change.</p><span class="go mono">Open aisle →</span></a>
-<a class="aisle" href="#box"><span class="mono">06</span><h3>Leanterra Coach</h3><p><small class="mono">AI skill</small>An AI coach for Claude, plus prompts for any assistant.</p><span class="go mono">Open aisle →</span></a>
+@media(max-width:960px){
+ nav a:not(.btn){display:none}
+ .split,.fit{grid-template-columns:minmax(0,1fr)}
+ .kit{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .r{grid-template-columns:minmax(0,1fr)}
+ .r span{text-align:left}
+}
+@media(max-width:700px){
+ body{font-size:16px}
+ .phases{grid-template-columns:minmax(0,1fr)}
+ .kit{grid-template-columns:minmax(0,1fr)}
+ .doc{grid-template-columns:84px minmax(0,1fr)}
+ .spread{grid-template-columns:minmax(0,1fr)}
+ .spread:after{display:none}
+ .pg.l{border-radius:6px 6px 0 0;padding-bottom:28px}
+ .pg.rt{border-radius:0 0 6px 6px}
+ .cta .btn{flex:1 1 100%}
+ .bar{display:flex}
+ footer{padding-bottom:110px}
+ header .btn{padding:0 16px}
+ .card .top b{font-size:52px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+
+<header id="top"><div class="w">
+ <a class="logo" href="#top" aria-label="Leanterra home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4" fill="currentColor"/></svg>Leanterra</a>
+ <nav aria-label="Main">
+  <a href="#plan">The plan</a><a href="#evidence">Evidence</a><a href="#kit">The kit</a><a href="#faq">FAQ</a>
+  <a class="btn p" href="https://buy.polar.sh/polar_cl_X6nZwzCR87O7gLVcGWcMFtYcAccgUTSedNEA70t0ZKh">Get the kit · $39.90</a>
+ </nav>
+</div></header>
+
+<main>
+<section class="hero on-dark" aria-labelledby="h1">
+ <div class="w">
+  <div class="pre">Book, workbook, toolkit and AI coach</div>
+  <h1 id="h1">Everything you need, <em>after the shot.</em></h1>
+  <p class="lead">Leanterra is a plain-English plan for what comes next: lowering or stopping your GLP-1 without counting every calorie. One book, one workbook, one kit, one checkout.</p>
+  <div class="cta">
+   <a class="btn p" id="heroBuy" href="https://buy.polar.sh/polar_cl_X6nZwzCR87O7gLVcGWcMFtYcAccgUTSedNEA70t0ZKh">Get the kit · $39.90<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <a class="btn g" href="#plan">See how the plan works</a>
+  </div>
+  <ul class="trust">
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Instant download</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure checkout by Polar</li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Never tells you to change your medicine</li>
+  </ul>
+ </div>
+ <div class="scene" role="img" aria-label="The After the Shot book standing on a ridge of green hills at sunrise">
+  <svg class="land" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <defs>
+    <radialGradient id="sunglow"><stop offset="0" stop-color="#F2B48C" stop-opacity=".5"/><stop offset="1" stop-color="#F2B48C" stop-opacity="0"/></radialGradient>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E7457"/><stop offset="1" stop-color="#3C5F46"/></linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A5E44"/><stop offset="1" stop-color="#2C4A35"/></linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A4733"/><stop offset="1" stop-color="#1E3626"/></linearGradient>
+   </defs>
+   <circle cx="880" cy="215" r="230" fill="url(#sunglow)"/>
+   <circle cx="880" cy="215" r="62" fill="#CC6A3D"/>
+   <path d="M0 270 C200 230 360 210 560 236 S920 290 1120 250 S1360 210 1440 226 V520 H0Z" fill="#6C8C71" opacity=".55"/>
+   <path d="M0 320 C220 280 420 280 620 300 S1000 340 1220 300 S1400 280 1440 290 V520 H0Z" fill="url(#g1)"/>
+   <path d="M-10 350 C160 330 330 220 520 214 C680 210 760 316 940 326 C1100 334 1260 328 1450 328" fill="none" stroke="#DDE5D4" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+   <path d="M0 380 C240 340 460 360 700 384 S1080 410 1300 376 S1420 362 1440 366 V520 H0Z" fill="url(#g2)"/>
+   <path d="M0 440 C260 410 520 418 760 436 S1160 460 1440 428 V520 H0Z" fill="url(#g3)"/>
+  </svg>
+  <div class="shadow"></div>
+  <img class="cover" src="cover.jpg" alt="" width="800" height="1200">
+ </div>
+</section>
+
+<section class="line-sec" id="plan" aria-labelledby="h-plan"><div class="w">
+ <div class="split">
+  <div><div class="pre">The plan</div><h2 id="h-plan">One plan for every phase.</h2></div>
+  <p class="lead">Wherever you are with the medicine, the kit meets you there: a weight you can land on and hold, and an early-warning line that catches drift.</p>
+ </div>
+ <figure class="chart">
+  <svg id="curve" role="img" aria-label="A weight line falls during Losing, levels off at a landing weight during Landing, and stays under the 5-lb line during Changing"></svg>
+  <figcaption class="cap">Illustration of the plan, not real data</figcaption>
+ </figure>
+ <ol class="phases" id="phases"></ol>
 </div></section>
 
-<div class="win" id="window"><div class="w"><div class="mono eb" style="justify-content:center">This week in the window</div><br>
-<h2>The window <span class="acc">display.</span></h2><p class="s">The book at the centre of the kit. Scroll in.</p>
-<div class="stage"><span class="fb">FEATURED</span><img src="cover.jpg" alt="After the Shot book cover"></div>
-<div class="info"><div class="mono acc">Book · PDF · 17 chapters of plain English</div><h3>After the Shot</h3><div class="chips"><span>Keep it off</span><span>No calorie counting</span><span>Plan for 90 days</span></div><div class="pr">$39.90</div><a class="tag" href="#get" style="color:#fff">View kit<b>→</b></a></div>
-<div class="cards">
-<div class="card"><div class="im" style="background:#C9663A"><em>WORKBOOK</em>90-Day<br>Workbook</div><div class="m"><span>90-Day Workbook</span><span class="acc">incl.</span></div><small>Weekly check-ins</small></div>
-<div class="card"><div class="im" style="background:#6E8A68"><em>KIT</em>Protein +<br>Strength</div><div class="m"><span>Protein + Strength Kit</span><span class="acc">incl.</span></div><small>Toolkit + cards</small></div>
-<div class="card"><div class="im" style="background:#8a4a2e"><em>AI</em>Leanterra<br>Coach</div><div class="m"><span>Leanterra Coach</span><span class="acc">incl.</span></div><small>AI skill + prompts</small></div></div>
-</div></div>
+<section class="ledger on-dark" id="evidence" aria-labelledby="h-ev"><div class="w">
+ <div class="split">
+  <div><div class="pre">Why plan for after the shot</div><h2 id="h-ev">Minimise regain. Never promise zero.</h2></div>
+  <p class="lead">Weight tends to come back when the medicine stops. These are the published figures the plan is built around.</p>
+ </div>
+ <div class="rows" id="rows"></div>
+ <div class="lfoot"><span>Figures are published averages, not predictions for any one person. Sources are listed in the book's notes.</span><strong>Not medical advice.</strong></div>
+</div></section>
 
-<section id="box"><div class="w box"><div><div class="mono eb">What's inside</div><br><h2>Open the box <span class="acc">before you buy.</span></h2>
-<p>Every piece of the kit is listed here, so you know exactly what lands in your downloads folder.</p><a class="tag" href="#get" style="color:#fff">Get the kit<b>→</b></a></div>
-<div class="sheet"><h4>CONTENTS</h4><div><b>01</b>Why the weight wants to come back</div><div><b>02</b>Find your landing weight and 5-lb line</div><div><b>03</b>Protein first, even with zero appetite</div><div><b>04</b>Strength + steps</div><div><b>05</b>When food noise comes back</div><div><b>06</b>Eating out without tracking</div><div><b>07</b>Lower or stop? Preparing with your doctor</div></div></div></section>
+<section class="kit-sec" id="kit" aria-labelledby="h-kit"><div class="w">
+ <div class="split">
+  <div><div class="pre">What's in the kit</div><h2 id="h-kit">Six pieces. One checkout.</h2></div>
+  <p class="lead" style="color:#3E4C43">Every piece is a file you keep. Download once, use it for as long as you need it.</p>
+ </div>
+ <div class="kit" id="kitGrid"></div>
+</div></section>
 
-<section class="dk" id="evidence"><div class="w"><div class="mono eb">Three phases</div><br><h2>One plan for <span class="acc">every phase.</span></h2>
-<div class="ph"><div><span class="mono acc">Phase 1</span><h3>Losing</h3><p>Protect muscle and build habits while the medicine still helps.</p></div><div><span class="mono acc">Phase 2</span><h3>Landing</h3><p>Find your landing weight and set the 5-lb line, your early-warning rule.</p></div><div><span class="mono acc">Phase 3</span><h3>Changing</h3><p>Lower, switch or stop with your doctor, and keep going when appetite returns.</p></div></div>
-<p class="mono" style="margin-top:30px;opacity:.6;max-width:640px;text-transform:none;letter-spacing:0">Figures are published averages, not predictions for any one person. Sources are listed in the book's notes. Not medical advice.</p></div></section>
+<section class="spread-sec on-dark" id="book" aria-labelledby="h-book"><div class="w">
+ <div class="pre">The book</div>
+ <h2 id="h-book">Open the book before you buy.</h2>
+ <div class="chips"><span>PDF</span><span>17 chapters</span><span>Plain English</span><span>No calorie counting</span></div>
+ <div class="spread">
+  <div class="pg l"><img src="cover.jpg" alt="After the Shot book cover" width="800" height="1200" loading="lazy"></div>
+  <div class="pg rt">
+   <h3>Inside</h3>
+   <p class="mute">A few of the topics the book walks you through.</p>
+   <ol class="toc" id="toc"></ol>
+  </div>
+ </div>
+ <div class="below"><a class="btn p" href="#get">Get the kit</a></div>
+</div></section>
 
-<section id="get"><div class="w bundle"><div><div class="mono eb">The complete kit</div><br><h2>One kit.<br><span class="acc">One price.</span></h2><p style="margin:20px 0 30px;max-width:420px">Instant digital download. Keep the files and use them every week for the next 90 days.</p><a class="tag" href="https://buy.polar.sh/polar_cl_X6nZwzCR87O7gLVcGWcMFtYcAccgUTSedNEA70t0ZKh" style="color:#fff">Buy now — $39.90<b>→</b></a></div>
-<div class="cal"><div><span>After the Shot (book)</span><span>incl.</span></div><div><span>90-Day Landing Workbook</span><span>incl.</span></div><div><span>Protein toolkit + strength cards</span><span>incl.</span></div><div><span>Doctor-visit one-pager</span><span>incl.</span></div><div><span>Leanterra Coach + prompts</span><span>incl.</span></div><div class="big"><span>YOU PAY</span><span>$39.90</span></div></div></div></section>
+<section class="fit-sec" aria-labelledby="h-fit"><div class="w">
+ <div class="pre">Is it right for you?</div>
+ <h2 id="h-fit">Made for the part nobody plans for.</h2>
+ <div class="fit">
+  <div><h3>It's for you if</h3><ul id="forYes"></ul></div>
+  <div class="n"><h3>It's not for you if</h3><ul id="forNo"></ul>
+   <p class="fine">It never tells you to start, stop, lower, stretch or switch any medicine. Those decisions are yours and your clinician's.</p></div>
+ </div>
+</div></section>
 
-<section id="faq" style="padding-top:0"><div class="w" style="max-width:860px"><div class="mono eb">Questions</div><br><h2 style="margin-bottom:40px">Before you buy.</h2>
-<details><summary>Does this tell me to stop my medicine?</summary><p>No. It never tells you to start, stop, lower, stretch or switch any medicine. Those decisions are yours and your clinician's.</p></details>
-<details><summary>Will it guarantee I keep the weight off?</summary><p>No. The aim is to minimise regain with the habits that have the best evidence, and to catch drift early.</p></details>
-<details><summary>Who is it not for?</summary><p>Anyone under 18, pregnant or breastfeeding, or with a current or past eating disorder who is not working with a clinician.</p></details>
-<details><summary>Do I need the AI coach?</summary><p>No, it is optional. The book and workbook work on their own.</p></details>
-<details><summary>How do I get the files?</summary><p>Digital files, delivered instantly after purchase.</p></details></div></section>
-<div class="fin"><div class="w"><h2>Plan the part nobody plans for.</h2><br><a class="tag" href="https://buy.polar.sh/polar_cl_X6nZwzCR87O7gLVcGWcMFtYcAccgUTSedNEA70t0ZKh">Get After the Shot — $39.90<b>→</b></a></div></div>
-<footer><div class="w">© Leanterra · After the Shot is educational, not medical advice. Talk to your prescriber before changing any medicine.</div></footer>
-</body></html>
+<section class="price-sec on-dark" id="get" aria-labelledby="h-get">
+ <div class="w">
+  <div class="pre">The complete kit</div>
+  <h2 id="h-get">One kit. One price.</h2>
+  <p class="lead" style="margin:16px auto 0">Instant digital download. Keep the files and use them every week for the next 90 days.</p>
+  <div class="card">
+   <div class="top"><b>$39.90</b><span>One payment<br>Instant download</span></div>
+   <ul id="incl"></ul>
+   <a class="btn p" href="https://buy.polar.sh/polar_cl_X6nZwzCR87O7gLVcGWcMFtYcAccgUTSedNEA70t0ZKh">Get After the Shot · $39.90</a>
+   <p class="fine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure checkout by Polar</p>
+  </div>
+ </div>
+ <svg class="hills2" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 80 C240 40 480 60 720 84 S1200 110 1440 70 V170 H0Z" fill="#2C4E39"/>
+  <path d="M0 120 C300 96 600 104 900 120 S1300 136 1440 112 V170 H0Z" fill="#F4EEE2"/>
+ </svg>
+</section>
+
+<section class="faq-sec" id="faq" aria-labelledby="h-faq"><div class="w">
+ <div class="faq">
+  <div class="pre">Questions</div>
+  <h2 id="h-faq" style="margin-bottom:34px">Before you buy.</h2>
+  <div id="faqList"></div>
+ </div>
+</div></section>
+
+<section class="end" aria-labelledby="h-end"><div class="w">
+ <h2 id="h-end">Plan the part nobody plans for.</h2>
+ <a class="btn p" href="https://buy.polar.sh/polar_cl_X6nZwzCR87O7gLVcGWcMFtYcAccgUTSedNEA70t0ZKh">Get After the Shot · $39.90</a>
+</div></section>
+</main>
+
+<footer><div class="w"><span><b>© Leanterra</b> · After the Shot is educational, not medical advice.</span><span>Talk to your prescriber before changing any medicine.</span></div></footer>
+
+<div class="bar" id="bar" aria-hidden="true">
+ <div><b>After the Shot kit</b>$39.90 · instant download</div>
+ <a class="btn p" tabindex="-1" href="https://buy.polar.sh/polar_cl_X6nZwzCR87O7gLVcGWcMFtYcAccgUTSedNEA70t0ZKh">Get the kit</a>
+</div>
+
+<script>
+{
+const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const CK='<path d="M5 12.5l4.5 4.5L19 7.5"/>',X='<path d="M7 7l10 10M17 7L7 17"/>';
+
+const phases=[
+ ['Phase 1','Losing','Protect muscle and build habits while the medicine still helps.'],
+ ['Phase 2','Landing','Find your landing weight and set the 5-lb line, your early-warning rule.'],
+ ['Phase 3','Changing','Lower, switch or stop with your doctor, and keep going when appetite returns.']
+];
+document.getElementById('phases').innerHTML=phases.map(p=>`<li><small>${p[0]}</small><h3>${p[1]}</h3><p>${p[2]}</p></li>`).join('');
+
+const rows=[
+ ['~60%','regained within a year of stopping','Source in the book\'s notes'],
+ ['3.6 vs 9.6 kg','regained, exercise vs drug alone','S-LiTE trial · eClinicalMedicine 2024'],
+ ['~1.8 lb','average monthly regain after stopping semaglutide or tirzepatide','Meta-analysis · BMJ 2026']
+];
+document.getElementById('rows').innerHTML=rows.map(r=>`<div class="r"><b>${r[0]}</b><p>${r[1]}</p><span>${r[2]}</span></div>`).join('');
+
+const hill='<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C25 6 45 8 65 16 S90 22 100 14 V40 H0Z" fill="rgba(255,255,255,.2)"/><path d="M0 28 C30 20 55 24 75 28 S95 30 100 26 V40 H0Z" fill="rgba(0,0,0,.12)"/></svg>';
+const kit=[
+ ['#F3EBDA','#22402E','After the Shot','The book','1 book','Why weight wants to come back, and the 90-day Landing Plan.'],
+ ['#CC6A3D','#fff','90-Day Workbook','Workbook','90 days','Weekly 15-minute check-ins to find your landing weight and 5-lb line.'],
+ ['#6E8A68','#fff','Protein Toolkit','Protein toolkit','Kit','The protein plate, small-meal plans and eating-out orders.'],
+ ['#2C4E39','#fff','Strength Cards','Strength cards','Cards','2–3 full-body sessions a week, home or gym versions.'],
+ ['#C2A774','#17241C','Doctor Visit Sheet','Doctor-visit sheet','One page','Take it to your appointment before any medicine change.'],
+ ['#8A4A2E','#fff','Leanterra Coach','Leanterra Coach','AI skill · optional','An AI coach for Claude, plus prompts for any assistant.']
+];
+document.getElementById('kitGrid').innerHTML=kit.map(k=>`<div class="doc"><div class="mini" style="background:${k[0]};color:${k[1]}"><i>${k[2]}</i>${hill}</div><div><h3>${k[3]}</h3><span class="t">${k[4]}</span><p>${k[5]}</p></div></div>`).join('');
+
+const toc=['Why the weight wants to come back','Find your landing weight and 5-lb line','Protein first, even with zero appetite','Strength + steps','When food noise comes back','Eating out without tracking','Lower or stop? Preparing with your doctor'];
+document.getElementById('toc').innerHTML=toc.map(t=>`<li>${t}</li>`).join('');
+
+const yes=['You\'re losing weight on a GLP-1 and want to protect muscle and habits now.','You\'ve reached a weight you\'re happy with and want to hold it.','You and your doctor are planning to lower, switch or stop the medicine.','You want a plan without counting every calorie.'];
+const no=['You\'re under 18.','You\'re pregnant or breastfeeding.','You have a current or past eating disorder and are not working with a clinician.'];
+document.getElementById('forYes').innerHTML=yes.map(t=>`<li>${ic(CK)}<span>${t}</span></li>`).join('');
+document.getElementById('forNo').innerHTML=no.map(t=>`<li>${ic(X)}<span>${t}</span></li>`).join('');
+
+const incl=['After the Shot (book)','90-Day Landing Workbook','Protein toolkit + strength cards','Doctor-visit one-pager','Leanterra Coach + prompts'];
+document.getElementById('incl').innerHTML=incl.map(t=>`<li>${ic(CK)}${t}</li>`).join('');
+
+const faq=[
+ ['Does this tell me to stop my medicine?','No. It never tells you to start, stop, lower, stretch or switch any medicine. Those decisions are yours and your clinician\'s.'],
+ ['Will it guarantee I keep the weight off?','No. The aim is to minimise regain with the habits that have the best evidence, and to catch drift early.'],
+ ['Do I need the AI coach?','No, it is optional. The book and workbook work on their own.'],
+ ['How do I get the files?','Digital files, delivered instantly after purchase.']
+];
+document.getElementById('faqList').innerHTML=faq.map(f=>`<details><summary>${f[0]}<i aria-hidden="true">+</i></summary><p>${f[1]}</p></details>`).join('');
+
+const svg=document.getElementById('curve');
+const draw=()=>{
+ const W=svg.clientWidth||800,H=svg.clientHeight||320,sm=W<560;
+ const pl=sm?8:24,pr=sm?8:24,top=30,bot=H-42,span=W-pl-pr;
+ const x1=pl+span*.36,x2=pl+span*.68,xe=W-pr;
+ const yHi=top+6,yL=top+(bot-top)*.66,band=Math.max(18,(bot-top)*.13);
+ const d=`M${pl} ${yHi} C${pl+(x1-pl)*.45} ${yHi+4} ${x1-(x1-pl)*.35} ${yL-2} ${x1} ${yL}`+
+  ` C${x1+(x2-x1)*.3} ${yL+3} ${x1+(x2-x1)*.6} ${yL-3} ${x2} ${yL}`+
+  ` C${x2+(xe-x2)*.25} ${yL-band*.55} ${x2+(xe-x2)*.45} ${yL-band*.6} ${x2+(xe-x2)*.6} ${yL-band*.3} S${xe-(xe-x2)*.12} ${yL+2} ${xe} ${yL}`;
+ const lbl=(x,t)=>`<text x="${x}" y="${H-14}" text-anchor="middle">${t}</text>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=
+  `<rect x="${x1}" y="${yL-band}" width="${xe-x1}" height="${band}" fill="#DDE5D4"/>`+
+  `<line x1="${x1}" x2="${xe}" y1="${yL-band}" y2="${yL-band}" stroke="#CC6A3D" stroke-width="2" stroke-dasharray="6 6"/>`+
+  `<line x1="${x1}" x2="${x1}" y1="${top}" y2="${bot}" stroke="#E2D7C3"/><line x1="${x2}" x2="${x2}" y1="${top}" y2="${bot}" stroke="#E2D7C3"/>`+
+  `<line x1="${pl}" x2="${xe}" y1="${bot}" y2="${bot}" stroke="#E2D7C3"/>`+
+  `<path d="${d}" fill="none" stroke="#1F3A2A" stroke-width="4" stroke-linecap="round"/>`+
+  `<circle cx="${x1}" cy="${yL}" r="7" fill="#CC6A3D" stroke="#FBF7EF" stroke-width="3"/>`+
+  `<text x="${xe}" y="${yL-band-10}" text-anchor="end" class="s">5-lb line</text>`+
+  `<text x="${x1+12}" y="${yL+24}" class="s">Landing weight</text>`+
+  lbl((pl+x1)/2,'Losing')+lbl((x1+x2)/2,'Landing')+lbl((x2+xe)/2,'Changing');
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+
+const bar=document.getElementById('bar'),hb=document.getElementById('heroBuy'),gt=document.getElementById('get');
+if('IntersectionObserver' in window){
+ let heroVis=true,getVis=false;
+ const upd=()=>{const on=!heroVis&&!getVis;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',String(!on));bar.querySelector('a').tabIndex=on?0:-1};
+ const io=new IntersectionObserver(es=>{for(const e of es){if(e.target===hb)heroVis=e.isIntersecting;else getVis=e.isIntersecting}upd()});
+ io.observe(hb);io.observe(gt);
+}
+}
+</script>
+</body>
+</html>
