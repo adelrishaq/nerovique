@@ -363,7 +363,7 @@ const kit=[
 document.getElementById('kitGrid').innerHTML=kit.map(k=>`<div class="doc"><div class="mini" style="background:${k[0]};color:${k[1]}"><i>${k[2]}</i>${hill}</div><div><h3>${k[3]}</h3><span class="t">${k[4]}</span><p>${k[5]}</p></div></div>`).join('');
 
 const toc=['Why the weight wants to come back','Find your landing weight and <span class="nw">5-lb</span> line','Protein first, even with zero appetite','Strength + steps','When food noise comes back','Eating out without tracking','Lower or stop? Preparing with your doctor'];
-document.getElementById('toc').innerHTML=toc.map(t=>`<li>${t}</li>`).join('');
+document.getElementById('toc').innerHTML=toc.map(t=>`<li><span>${t}</span></li>`).join('');
 
 const yes=['You\'re losing weight on a GLP-1 and want to protect muscle and habits now.','You\'ve reached a weight you\'re happy with and want to hold it.','You and your doctor are planning to lower, switch or stop the medicine.','You want a plan without counting every calorie.'];
 const no=['You\'re under 18.','You\'re pregnant or breastfeeding.','You have a current or past eating disorder and are not working with a clinician.'];
