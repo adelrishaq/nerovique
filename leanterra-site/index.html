@@ -18,6 +18,8 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600;line-height:1.05;margin:0;letter-spacing:-.015em}
+h1,h2{text-wrap:balance}
+.nw{white-space:nowrap}
 h1{font-size:clamp(44px,6.4vw,88px);font-weight:400;letter-spacing:-.025em}
 h2{font-size:clamp(34px,4.2vw,54px);font-weight:400}
 h3{font-size:24px}
@@ -81,7 +83,7 @@ header .btn{min-height:42px;padding:0 20px;font-size:15px}
 .ledger{background:var(--forest);color:#F4EEE2;padding:clamp(72px,9vw,120px) 0}
 .rows{border-top:1px solid rgba(244,238,226,.2)}
 .r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1fr);gap:10px 40px;align-items:baseline;padding:clamp(22px,3vw,34px) 0;border-bottom:1px solid rgba(244,238,226,.2)}
-.r b{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(46px,6vw,80px);line-height:1;color:var(--glow);letter-spacing:-.02em}
+.r b{font-family:Fraunces,Georgia,serif;font-weight:400;white-space:nowrap;font-size:clamp(40px,5vw,68px);line-height:1;color:var(--glow);letter-spacing:-.02em}
 .r p{font-size:clamp(17px,1.5vw,20px)}
 .r span{font-size:14px;color:#A8B7A2;text-align:right}
 .lfoot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 32px;margin-top:24px;font-size:14px;color:#A8B7A2}
@@ -337,7 +339,7 @@ const CK='<path d="M5 12.5l4.5 4.5L19 7.5"/>',X='<path d="M7 7l10 10M17 7L7 17"/
 
 const phases=[
  ['Phase 1','Losing','Protect muscle and build habits while the medicine still helps.'],
- ['Phase 2','Landing','Find your landing weight and set the 5-lb line, your early-warning rule.'],
+ ['Phase 2','Landing','Find your landing weight and set the <span class="nw">5-lb</span> line, your early-warning rule.'],
  ['Phase 3','Changing','Lower, switch or stop with your doctor, and keep going when appetite returns.']
 ];
 document.getElementById('phases').innerHTML=phases.map(p=>`<li><small>${p[0]}</small><h3>${p[1]}</h3><p>${p[2]}</p></li>`).join('');
@@ -352,7 +354,7 @@ document.getElementById('rows').innerHTML=rows.map(r=>`<div class="r"><b>${r[0]}
 const hill='<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C25 6 45 8 65 16 S90 22 100 14 V40 H0Z" fill="rgba(255,255,255,.2)"/><path d="M0 28 C30 20 55 24 75 28 S95 30 100 26 V40 H0Z" fill="rgba(0,0,0,.12)"/></svg>';
 const kit=[
  ['#F3EBDA','#22402E','After the Shot','The book','1 book','Why weight wants to come back, and the 90-day Landing Plan.'],
- ['#CC6A3D','#fff','90-Day Workbook','Workbook','90 days','Weekly 15-minute check-ins to find your landing weight and 5-lb line.'],
+ ['#CC6A3D','#fff','90-Day Workbook','Workbook','90 days','Weekly 15-minute check-ins to find your landing weight and <span class="nw">5-lb</span> line.'],
  ['#6E8A68','#fff','Protein Toolkit','Protein toolkit','Kit','The protein plate, small-meal plans and eating-out orders.'],
  ['#2C4E39','#fff','Strength Cards','Strength cards','Cards','2–3 full-body sessions a week, home or gym versions.'],
  ['#C2A774','#17241C','Doctor Visit Sheet','Doctor-visit sheet','One page','Take it to your appointment before any medicine change.'],
@@ -360,7 +362,7 @@ const kit=[
 ];
 document.getElementById('kitGrid').innerHTML=kit.map(k=>`<div class="doc"><div class="mini" style="background:${k[0]};color:${k[1]}"><i>${k[2]}</i>${hill}</div><div><h3>${k[3]}</h3><span class="t">${k[4]}</span><p>${k[5]}</p></div></div>`).join('');
 
-const toc=['Why the weight wants to come back','Find your landing weight and 5-lb line','Protein first, even with zero appetite','Strength + steps','When food noise comes back','Eating out without tracking','Lower or stop? Preparing with your doctor'];
+const toc=['Why the weight wants to come back','Find your landing weight and <span class="nw">5-lb</span> line','Protein first, even with zero appetite','Strength + steps','When food noise comes back','Eating out without tracking','Lower or stop? Preparing with your doctor'];
 document.getElementById('toc').innerHTML=toc.map(t=>`<li>${t}</li>`).join('');
 
 const yes=['You\'re losing weight on a GLP-1 and want to protect muscle and habits now.','You\'ve reached a weight you\'re happy with and want to hold it.','You and your doctor are planning to lower, switch or stop the medicine.','You want a plan without counting every calorie.'];
@@ -383,7 +385,7 @@ const svg=document.getElementById('curve');
 const draw=()=>{
  const W=svg.clientWidth||800,H=svg.clientHeight||320,sm=W<560;
  const pl=sm?8:24,pr=sm?8:24,top=30,bot=H-42,span=W-pl-pr;
- const x1=pl+span*.36,x2=pl+span*.68,xe=W-pr;
+ const x1=pl+span/3,x2=pl+span*2/3,xe=W-pr;
  const yHi=top+6,yL=top+(bot-top)*.66,band=Math.max(18,(bot-top)*.13);
  const d=`M${pl} ${yHi} C${pl+(x1-pl)*.45} ${yHi+4} ${x1-(x1-pl)*.35} ${yL-2} ${x1} ${yL}`+
   ` C${x1+(x2-x1)*.3} ${yL+3} ${x1+(x2-x1)*.6} ${yL-3} ${x2} ${yL}`+
